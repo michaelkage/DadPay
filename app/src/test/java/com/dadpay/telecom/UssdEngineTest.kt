@@ -68,4 +68,23 @@ class UssdEngineTest {
             UssdEngine.topUpKuda("5,000")
         }
     }
+
+    @Test
+    fun normalizesLeadingZeroesInAmount() {
+        assertEquals("*737*1*5*0123456789#", UssdEngine.transferToGtBank("0005", "0123456789"))
+    }
+
+    @Test
+    fun rejectsAmountsLongerThanNineDigits() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UssdEngine.topUpKuda("1000000000")
+        }
+    }
+
+    @Test
+    fun rejectsAccountNumbersContainingWhitespace() {
+        assertThrows(IllegalArgumentException::class.java) {
+            UssdEngine.transferToOtherBank("5000", "0123 456789")
+        }
+    }
 }

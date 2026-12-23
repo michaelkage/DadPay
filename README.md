@@ -15,6 +15,8 @@ DadPay is a lightweight, offline-first native Android USSD dialer designed for a
 ## Implemented
 
 - High-contrast, large-type dashboard and five-screen flow
+- Scrollable recipient and setup flows for larger system font settings
+- Accessible SIM selection semantics and descriptive numeric input fields
 - Saved beneficiary storage in Preferences DataStore
 - Optional one-time transfers without saving the recipient
 - GTBank and other-bank transfer shortcode generation
@@ -23,23 +25,31 @@ DadPay is a lightweight, offline-first native Android USSD dialer designed for a
 - Dual-SIM discovery and preferred subscription persistence
 - Subscription-to-PhoneAccountHandle matching on Android 11+
 - Permission-aware direct USSD call launch
+- Transaction review dialog requiring explicit acknowledgement before transfers and top-ups
+- Recipient, bank, account number and amount shown for review before dialing
+- Clear warning to compare the recipient name shown by GTBank before entering a PIN
 - Setup screen for permissions, preferred SIM and beneficiary management
 
-## Privacy
+## Privacy and transaction safeguards
 
-DadPay does not ask for, read, or store banking PINs, OTPs, passwords or other banking credentials. Authentication and transaction confirmation remain in the native carrier USSD interface.
+DadPay does not ask for, read, or store banking PINs, OTPs, passwords or other banking credentials. Authentication and final transaction confirmation remain in the native carrier USSD interface.
 
 The app declares no INTERNET, SMS or contacts permission and has no network client or background banking service. Beneficiary account numbers and the preferred SIM subscription ID are stored locally using Preferences DataStore.
+
+DadPay does not resolve bank account names itself. For transfers, compare the beneficiary name displayed by GTBank with the intended person and cancel the carrier prompt if it differs. Do not enter a PIN until the recipient, amount and bank details are correct.
+
+The Kuda biller code 416 has not been independently verified against GTBank. The app explicitly warns and requires acknowledgement before launching that route.
 
 ## Build
 
 Open the repository in Android Studio with JDK 17 and Android SDK 35 installed. Allow Gradle to sync, then run the app on a telephony-capable Android device.
 
+For signed release setup, see [RELEASE.md](RELEASE.md). The release workflow requires a private keystore stored in GitHub Actions secrets; no signing credentials or keystore are included in this repository.
+
 ## Important limitations
 
 - A saved SIM is selected only when DadPay can map the subscription ID to a call-capable PhoneAccountHandle. Android's public mapping API is available from API 30. On API 26–29, DadPay does not guess the mapping and Android's default outgoing SIM is used.
 - A successful call-intent launch means Android accepted the call intent. It does not prove that the carrier or bank accepted the shortcode.
-- The supplied Kuda biller code 416 has not been independently verified against GTBank. The code remains isolated in UssdEngine; verify it with GTBank before relying on it for a real transaction.
 - USSD availability, carrier prompts, bank limits and transaction fees are controlled by the network and bank, not DadPay.
 
 ## Shortcodes in this build

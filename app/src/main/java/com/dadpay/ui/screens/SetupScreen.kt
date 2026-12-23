@@ -21,6 +21,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -82,16 +87,22 @@ fun SetupScreen(
             Text("Grant SIM permission to display active SIM cards.", fontSize = 19.sp)
         } else {
             sims.forEach { sim ->
+                val isSelected = preferredSimId == sim.subscriptionId
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 76.dp)
+                        .semantics {
+                            contentDescription = sim.displayName
+                            selected = isSelected
+                            role = Role.RadioButton
+                        }
                         .clickable { onSelectSim(sim.subscriptionId) }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
-                        selected = preferredSimId == sim.subscriptionId,
+                        selected = isSelected,
                         onClick = null
                     )
                     Text(
@@ -122,7 +133,10 @@ fun SetupScreen(
         OutlinedTextField(
             value = newAccount,
             onValueChange = { newAccount = it.filter(Char::isDigit).take(10) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 76.dp)
+                .semantics { contentDescription = "Saved person's 10 digit bank account number" },
             singleLine = true,
             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 24.sp),
             placeholder = { Text("10-digit account number", fontSize = 20.sp) },

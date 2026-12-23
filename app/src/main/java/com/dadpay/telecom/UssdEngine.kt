@@ -9,20 +9,20 @@ object UssdEngine {
     const val KUDA_BANK_CODE = "416"
 
     fun transferToGtBank(amount: String, accountNumber: String): String {
-        validateAmount(amount)
+        val normalizedAmount = validateAmount(amount)
         validateAccountNumber(accountNumber)
-        return "*737*1*$amount*$accountNumber#"
+        return "*737*1*$normalizedAmount*$accountNumber#"
     }
 
     fun transferToOtherBank(amount: String, accountNumber: String): String {
-        validateAmount(amount)
+        val normalizedAmount = validateAmount(amount)
         validateAccountNumber(accountNumber)
-        return "*737*2*$amount*$accountNumber#"
+        return "*737*2*$normalizedAmount*$accountNumber#"
     }
 
     fun topUpKuda(amount: String): String {
-        validateAmount(amount)
-        return "*737*50*$amount*$KUDA_BANK_CODE#"
+        val normalizedAmount = validateAmount(amount)
+        return "*737*50*$normalizedAmount*$KUDA_BANK_CODE#"
     }
 
     fun buildTransaction(
@@ -46,13 +46,15 @@ object UssdEngine {
         BankType.OTHER_BANK -> TransactionMode.OTHER_BANK_TRANSFER
     }
 
-    private fun validateAmount(amount: String) {
+    private fun validateAmount(amount: String): String {
         require(amount.matches(Regex("^[0-9]{1,9}$"))) {
             "Enter an amount using digits only."
         }
-        require(amount.toLongOrNull()?.let { it > 0L } == true) {
+        val numericAmount = amount.toLongOrNull()
+        require(numericAmount != null && numericAmount > 0L) {
             "Amount must be greater than zero."
         }
+        return numericAmount.toString()
     }
 
     private fun validateAccountNumber(accountNumber: String) {
