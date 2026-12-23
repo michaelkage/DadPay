@@ -262,37 +262,48 @@ fun ServiceStatusCard(
             ) {
                 Text("OPEN GTBANK 737")
             }
+            OutlinedButton(
+                onClick = { bankResult = "SUCCESS" },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+            ) {
+                Text("MENU APPEARED")
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 OutlinedButton(
-                    onClick = { bankResult = "SUCCESS" },
-                    modifier = Modifier.weight(1f).heightIn(min = 64.dp)
-                ) {
-                    Text("737 WORKED")
-                }
-                OutlinedButton(
                     onClick = { bankResult = "FAILED" },
                     modifier = Modifier.weight(1f).heightIn(min = 64.dp)
                 ) {
-                    Text("737 FAILED")
+                    Text("ERROR")
+                }
+                OutlinedButton(
+                    onClick = { bankResult = "NO_RESPONSE" },
+                    modifier = Modifier.weight(1f).heightIn(min = 64.dp)
+                ) {
+                    Text("NO RESPONSE")
                 }
             }
             when (bankResult) {
                 "SUCCESS" -> Text(
                     "Bank response received. The 737 menu replied; this does not mean a transaction was completed.",
-                    fontSize = 17.sp,
+                    fontSize = 18.sp,
                     color = DadPaySuccess
                 )
                 "FAILED" -> Text(
                     "USSD request failed. Check mobile signal and the SIM selected for GTBank. This does not prove GTBank is down.",
-                    fontSize = 17.sp,
+                    fontSize = 18.sp,
+                    color = MaterialTheme.colorScheme.error
+                )
+                "NO_RESPONSE" -> Text(
+                    "No response from 737. The request may have timed out or the mobile network may be having trouble. Try again when signal is stable.",
+                    fontSize = 18.sp,
                     color = MaterialTheme.colorScheme.error
                 )
                 else -> Text(
-                    "After trying 737, return and tap WORKED or FAILED.",
-                    fontSize = 15.sp
+                    "After trying 737, report what happened: menu appeared, an error appeared, or there was no response.",
+                    fontSize = 17.sp
                 )
             }
             Text(
