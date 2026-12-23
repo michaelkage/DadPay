@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -40,7 +41,6 @@ fun NewRecipientScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         BackHeader(title = "New Person", onBack = onBack)
-
         Text(
             text = "ACCOUNT NUMBER",
             fontSize = 20.sp,
@@ -52,7 +52,7 @@ fun NewRecipientScreen(
             onValueChange = { value ->
                 accountNumber = value.filter(Char::isDigit).take(10)
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
             textStyle = androidx.compose.ui.text.TextStyle(
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
@@ -103,7 +103,7 @@ fun NewRecipientScreen(
         OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(40) },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 22.sp),
             singleLine = true,
             placeholder = { Text("e.g. My Son", fontSize = 20.sp) }

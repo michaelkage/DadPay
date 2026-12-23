@@ -1,10 +1,12 @@
 package com.dadpay.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -81,12 +83,16 @@ fun SetupScreen(
         } else {
             sims.forEach { sim ->
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 76.dp)
+                        .clickable { onSelectSim(sim.subscriptionId) }
+                        .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
                         selected = preferredSimId == sim.subscriptionId,
-                        onClick = { onSelectSim(sim.subscriptionId) }
+                        onClick = null
                     )
                     Text(
                         text = sim.displayName,
@@ -99,7 +105,7 @@ fun SetupScreen(
             BigOutlinedButton(
                 text = "USE PHONE DEFAULT",
                 onClick = { onSelectSim(-1) },
-                height = 72,
+                height = 76,
                 selected = preferredSimId == null
             )
         }
@@ -108,7 +114,7 @@ fun SetupScreen(
         OutlinedTextField(
             value = newName,
             onValueChange = { newName = it.take(40) },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
             singleLine = true,
             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 21.sp),
             placeholder = { Text("Name", fontSize = 20.sp) }
@@ -116,7 +122,7 @@ fun SetupScreen(
         OutlinedTextField(
             value = newAccount,
             onValueChange = { newAccount = it.filter(Char::isDigit).take(10) },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
             singleLine = true,
             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 24.sp),
             placeholder = { Text("10-digit account number", fontSize = 20.sp) },
@@ -130,14 +136,14 @@ fun SetupScreen(
                 text = "GTBANK",
                 onClick = { newBank = BankType.GTBANK },
                 modifier = Modifier.weight(1f),
-                height = 72,
+                height = 76,
                 selected = newBank == BankType.GTBANK
             )
             BigOutlinedButton(
                 text = "OTHER BANK",
                 onClick = { newBank = BankType.OTHER_BANK },
                 modifier = Modifier.weight(1f),
-                height = 72,
+                height = 76,
                 selected = newBank == BankType.OTHER_BANK
             )
         }
@@ -169,7 +175,7 @@ fun SetupScreen(
                         text = "DELETE",
                         onClick = { onDeleteBeneficiary(person.id) },
                         modifier = Modifier.weight(0.8f),
-                        height = 64
+                        height = 76
                     )
                 }
             }
