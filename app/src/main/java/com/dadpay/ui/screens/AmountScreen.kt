@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
@@ -22,11 +23,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dadpay.models.TransactionMode
 import com.dadpay.ui.components.BackHeader
@@ -77,7 +79,12 @@ fun AmountScreen(
                 )
             },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 320.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     Text(
                         text = "Amount: ₦$formattedAmount",
                         fontSize = 23.sp,
@@ -85,30 +92,48 @@ fun AmountScreen(
                         color = DadPayCharcoal
                     )
                     if (!isKuda) {
-                        Text("Recipient: " + (recipientName?.ifBlank { "New account" } ?: "New account"), fontSize = 20.sp)
-                        Text("Bank: " + (bankLabel ?: "Not selected"), fontSize = 20.sp)
-                        Text("Account: $formattedAccount", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "DadPay cannot verify the account name. Check the recipient name shown by GTBank before entering your PIN. Cancel the bank prompt if it does not match.",
-                            fontSize = 18.sp
+                            "Recipient: " + (recipientName?.ifBlank { "New account" } ?: "New account"),
+                            fontSize = 20.sp
+                        )
+                        Text("Bank: " + (bankLabel ?: "Not selected"), fontSize = 20.sp)
+                        Text(
+                            "Account: $formattedAccount",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "DadPay cannot verify the account name. Check the recipient name shown by your bank in the USSD screen before entering your PIN. Cancel the bank prompt if it does not match.",
+                            fontSize = 20.sp
                         )
                     } else {
                         Text(
                             "This uses GTBank biller code 416, which has not been independently verified. Confirm the biller and recipient details in the GTBank menu before entering your PIN.",
-                            fontSize = 18.sp
+                            fontSize = 20.sp
                         )
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 64.dp)
+                            .toggleable(
+                                value = detailsChecked,
+                                role = Role.Checkbox,
+                                onValueChange = { detailsChecked = it }
+                            ),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Checkbox(
                             checked = detailsChecked,
-                            onCheckedChange = { detailsChecked = it }
+                            onCheckedChange = null
                         )
                         Text(
-                            text = if (isKuda) "I understand the biller code is unverified" else "I have checked the amount and account number",
-                            fontSize = 17.sp
+                            text = if (isKuda) {
+                                "I understand the biller code is unverified"
+                            } else {
+                                "I checked the amount and account number"
+                            },
+                            fontSize = 18.sp
                         )
                     }
                 }
@@ -122,7 +147,7 @@ fun AmountScreen(
                         onDial(amountDigits)
                     }
                 ) {
-                    Text("CONTINUE TO BANK", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text("CONTINUE TO BANK", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
@@ -132,7 +157,7 @@ fun AmountScreen(
                         detailsChecked = false
                     }
                 ) {
-                    Text("CANCEL", fontSize = 17.sp)
+                    Text("CANCEL", fontSize = 18.sp)
                 }
             }
         )
