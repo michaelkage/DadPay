@@ -19,9 +19,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dadpay.telecom.UssdEngine
+import com.dadpay.models.SimInfo
 import com.dadpay.ui.components.BigOutlinedButton
 import com.dadpay.ui.components.DashboardActionCard
 import com.dadpay.ui.components.ServiceStatusCard
+import com.dadpay.ui.components.DataBalanceShortcutsCard
 import com.dadpay.ui.theme.DadPayCharcoal
 import com.dadpay.ui.theme.DadPayOrange
 import com.dadpay.ui.theme.DadPayPurple
@@ -31,7 +33,9 @@ fun HomeScreen(
     onSetup: () -> Unit,
     onSendMoney: () -> Unit,
     onTopUpKuda: () -> Unit,
-    onDial: (String) -> Unit
+    sims: List<SimInfo>,
+    onDial: (String) -> Unit,
+    onDialOnSim: (String, Int) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -61,6 +65,11 @@ fun HomeScreen(
 
         ServiceStatusCard(
             onCheckGtBank = { onDial("*737#") }
+        )
+
+        DataBalanceShortcutsCard(
+            sims = sims,
+            onDialOnSim = onDialOnSim
         )
 
         DashboardActionCard(

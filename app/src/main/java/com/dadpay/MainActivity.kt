@@ -76,8 +76,8 @@ private fun DadPayApp() {
         permissionRefresh += 1
     }
 
-    fun dial(code: String) {
-        when (val result = SimRouter.dialUssd(context, code, preferredSimId)) {
+    fun dial(code: String, targetSubscriptionId: Int? = preferredSimId) {
+        when (val result = SimRouter.dialUssd(context, code, targetSubscriptionId)) {
             is SimRouter.DialResult.Started -> {
                 if (preferredSimId != null && !result.preferredSimApplied) {
                     Toast.makeText(
@@ -119,7 +119,9 @@ private fun DadPayApp() {
                 onTopUpKuda = {
                     navController.navigate(amountRoute(TransactionMode.KUDA_TOPUP))
                 },
-                onDial = ::dial
+                sims = sims,
+                onDial = { code -> dial(code) },
+                onDialOnSim = { code, subscriptionId -> dial(code, subscriptionId) }
             )
         }
 

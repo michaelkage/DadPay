@@ -1,30 +1,46 @@
 package com.dadpay.ui.components
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.telephony.PhoneStateListener
+import android.telephony.SignalStrength
+import android.telephony.SubscriptionManager
+import android.telephony.TelephonyManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import com.dadpay.diagnostics.ConnectivityProbe
 import com.dadpay.ui.theme.DadPaySuccess
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ServiceStatusCard(
@@ -32,11 +48,24 @@ fun ServiceStatusCard(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val connectivityManager = remember(context) {
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     }
+    val telephonyManager = remember(context) {
+        context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+    }
+    val hasPhonePermission = ContextCompat.checkSelfPermission(
+        context,
+        Manifest.permission.READ_PHONE_STATE
+    ) == PackageManager.PERMISSION_GRANTED
+
     var internetAvailable by remember { mutableStateOf(false) }
     var networkLabel by remember { mutableStateOf("Checking connection…") }
+    var probeResult by remember { mutableStateOf<ConnectivityProbe.Result?>(null) }
+    var probing by remember { mutableStateOf(false) }
+    var signalLevel by remember { mutableStateOf(-1) }
+    var bankResult by rememberSaveable { mutableStateOf("NOT_TESTED") }
 
     fun refresh(network: Network? = connectivityManager.activeNetwork) {
         val capabilities = network?.let(connectivityManager::getNetworkCapabilities)
@@ -84,6 +113,52 @@ fun ServiceStatusCard(
         }
     }
 
+    DisposableEffect(telephonyManager, hasPhonePermission) {
+        signalLevel = -1
+        if (!hasPhonePermission) {
+            onDispose { }
+        } else {
+            val dataSubscriptionId = SubscriptionManager.getDefaultDataSubscriptionId()
+            val signalManager = try {
+                if (dataSubscriptionId != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
+                    telephonyManager.createForSubscriptionId(dataSubscriptionId)
+                } else {
+                    telephonyManager
+                }
+            } catch (_: Exception) {
+                telephonyManager
+            }
+            val listener = object : PhoneStateListener() {
+                override fun onSignalStrengthsChanged(signalStrength: SignalStrength) {
+                    signalLevel = signalStrength.level
+                }
+            }
+            try {
+                signalManager.listen(
+                    listener,
+                    PhoneStateListener.LISTEN_SIGNAL_STRENGTHS
+                )
+            } catch (_: SecurityException) {
+                signalLevel = -1
+            }
+            onDispose {
+                try {
+                    signalManager.listen(listener, PhoneStateListener.LISTEN_NONE)
+                } catch (_: SecurityException) {
+                    // Permission may have been revoked while DadPay was open.
+                }
+            }
+        }
+    }
+
+    val signalText = when {
+        !hasPhonePermission -> "Allow SIM permission in Setup"
+        signalLevel < 0 -> "Checking mobile signal…"
+        signalLevel <= 1 -> "Weak mobile signal"
+        signalLevel == 2 -> "Fair mobile signal"
+        else -> "Good mobile signal"
+    }
+
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -94,10 +169,8 @@ fun ServiceStatusCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(
-                text = "SERVICE STATUS",
-                style = MaterialTheme.typography.titleMedium
-            )
+            Text("SERVICE DIAGNOSTICS", style = MaterialTheme.typography.titleMedium)
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -113,23 +186,113 @@ fun ServiceStatusCard(
                     style = MaterialTheme.typography.labelLarge
                 )
             }
+            if (!internetAvailable) {
+                Text(
+                    "No internet. Connect to Wi-Fi or mobile data, then test again.",
+                    fontSize = 17.sp
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Mobile signal (data SIM)", style = MaterialTheme.typography.bodyLarge)
+                    Text(signalText, fontSize = 17.sp)
+                }
+                if (signalLevel in 0..1) {
+                    Text(
+                        "WEAK",
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            }
+
+            Button(
+                onClick = {
+                    scope.launch {
+                        probing = true
+                        probeResult = withContext(Dispatchers.IO) {
+                            ConnectivityProbe.run()
+                        }
+                        probing = false
+                    }
+                },
+                enabled = internetAvailable && !probing,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+            ) {
+                Text(if (probing) "TESTING INTERNET…" else "TEST INTERNET RESPONSE")
+            }
+            when (val result = probeResult) {
+                is ConnectivityProbe.Result.Success -> Text(
+                    "Internet response: ${result.latencyMs} ms",
+                    fontSize = 18.sp,
+                    color = DadPaySuccess
+                )
+                ConnectivityProbe.Result.Failed -> Text(
+                    "Internet probe failed. The network may be unstable or blocking the test.",
+                    fontSize = 17.sp,
+                    color = MaterialTheme.colorScheme.error
+                )
+                null -> Text(
+                    "The test measures HTTPS response time, not your full download speed.",
+                    fontSize = 15.sp
+                )
+            }
+
+            Text("GTBANK 737", style = MaterialTheme.typography.bodyLarge)
             Text(
-                text = "GTBank 737",
-                style = MaterialTheme.typography.bodyLarge
-            )
-            Text(
-                text = "GTBank does not provide DadPay with a verified live USSD status. You can open the 737 menu to test it.",
-                style = MaterialTheme.typography.bodySmall
+                "Open the 737 menu below. DadPay cannot see the bank's USSD session, so report what appears after you return here.",
+                fontSize = 16.sp
             )
             Button(
-                onClick = onCheckGtBank,
-                modifier = Modifier.fillMaxWidth()
+                onClick = {
+                    bankResult = "NOT_TESTED"
+                    onCheckGtBank()
+                },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
             ) {
-                Text("CHECK GTBANK 737")
+                Text("OPEN GTBANK 737")
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                OutlinedButton(
+                    onClick = { bankResult = "SUCCESS" },
+                    modifier = Modifier.weight(1f).heightIn(min = 64.dp)
+                ) {
+                    Text("737 WORKED")
+                }
+                OutlinedButton(
+                    onClick = { bankResult = "FAILED" },
+                    modifier = Modifier.weight(1f).heightIn(min = 64.dp)
+                ) {
+                    Text("737 FAILED")
+                }
+            }
+            when (bankResult) {
+                "SUCCESS" -> Text(
+                    "Bank response received. The 737 menu replied; this does not mean a transaction was completed.",
+                    fontSize = 17.sp,
+                    color = DadPaySuccess
+                )
+                "FAILED" -> Text(
+                    "USSD request failed. Check mobile signal and the SIM selected for GTBank. This does not prove GTBank is down.",
+                    fontSize = 17.sp,
+                    color = MaterialTheme.colorScheme.error
+                )
+                else -> Text(
+                    "After trying 737, return and tap WORKED or FAILED.",
+                    fontSize = 15.sp
+                )
             }
             Text(
-                text = "Internet status does not measure your remaining data balance.",
-                style = MaterialTheme.typography.bodySmall
+                "Internet status and data balance are different. Use the carrier balance shortcuts below to check your actual allowance.",
+                fontSize = 15.sp
             )
         }
     }
