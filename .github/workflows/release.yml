@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           # Normalize mobile-editor copy artifacts (BOM, whitespace, URL-safe alphabet).
-          CLEAN_BASE64="$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | sed 's/-/+/g; s/_/\\//g' | LC_ALL=C tr -cd 'A-Za-z0-9+/=')"
+          CLEAN_BASE64="$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | tr '_-' '/+' | LC_ALL=C tr -cd 'A-Za-z0-9+/=')"
           if [[ -z "$CLEAN_BASE64" ]]; then
             echo "::error::ANDROID_KEYSTORE_BASE64 is empty after normalization."
             exit 1
