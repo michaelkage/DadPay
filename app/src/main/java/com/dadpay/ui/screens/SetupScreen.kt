@@ -9,11 +9,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +44,7 @@ import com.dadpay.ui.components.BigActionButton
 import com.dadpay.ui.components.BigOutlinedButton
 import com.dadpay.ui.theme.DadPayCharcoal
 import com.dadpay.ui.theme.DadPaySuccess
+import com.dadpay.ui.theme.DadPayWhite
 
 @Composable
 fun SetupScreen(
@@ -56,144 +62,240 @@ fun SetupScreen(
     var newName by rememberSaveable { mutableStateOf("") }
     var newAccount by rememberSaveable { mutableStateOf("") }
     var newBank by rememberSaveable { mutableStateOf(BankType.GTBANK) }
+    var pendingDelete by remember { mutableStateOf<Beneficiary?>(null) }
+
+    pendingDelete?.let { person ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Delete saved person?", fontSize = 25.sp, fontWeight = FontWeight.Bold) },
+            text = {
+                Text(
+                    "Remove ${person.name} from DadPay? This only deletes the saved shortcut. It does not affect the bank account.",
+                    fontSize = 20.sp
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    onDeleteBeneficiary(person.id)
+                    pendingDelete = null
+                }) { Text("DELETE", fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) {
+                    Text("KEEP PERSON", fontSize = 18.sp)
+                }
+            }
+        )
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         BackHeader(title = "Setup", onBack = onBack)
-
-        Text("PHONE PERMISSIONS", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text(
-            text = "Make calls: " + if (callPermissionGranted) "Allowed" else "Not allowed",
-            fontSize = 20.sp,
-            color = if (callPermissionGranted) DadPaySuccess else DadPayCharcoal
-        )
-        Text(
-            text = "Read SIM details: " + if (phoneStatePermissionGranted) "Allowed" else "Not allowed",
-            fontSize = 20.sp,
-            color = if (phoneStatePermissionGranted) DadPaySuccess else DadPayCharcoal
-        )
-        BigActionButton(
-            text = "REQUEST PHONE PERMISSIONS",
-            onClick = onRequestPermissions,
-            height = 76
+            "Set up the phone once. Start with permissions, then choose the number registered with GTBank.",
+            fontSize = 19.sp,
+            color = DadPayCharcoal
         )
 
-        Text("CHOOSE GTBANK SIM", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        if (sims.isEmpty()) {
-            Text("Grant SIM permission to display active SIM cards.", fontSize = 19.sp)
-        } else {
-            sims.forEach { sim ->
-                val isSelected = preferredSimId == sim.subscriptionId
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 76.dp)
-                        .semantics {
-                            contentDescription = sim.displayName
-                            selected = isSelected
-                            role = Role.RadioButton
+        SetupSection(number = "1", title = "PHONE PERMISSIONS") {
+            PermissionLine("Make phone calls", callPermissionGranted)
+            PermissionLine("Read SIM information", phoneStatePermissionGranted)
+            if (!callPermissionGranted || !phoneStatePermissionGranted) {
+                BigActionButton(
+                    text = "ALLOW PHONE PERMISSIONS",
+                    onClick = onRequestPermissions,
+                    height = 76
+                )
+            } else {
+                Text(
+                    "Both permissions are allowed.",
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = DadPaySuccess
+                )
+            }
+        }
+
+        SetupSection(number = "2", title = "GTBANK PHONE LINE") {
+            Text(
+                "Choose the SIM that receives your GTBank alerts. DadPay will request that exact line when Android supports a reliable mapping.",
+                fontSize = 18.sp
+            )
+            if (sims.isEmpty()) {
+                Text(
+                    "No active SIM details are available. Check that a SIM is active and SIM permission is allowed.",
+                    fontSize = 19.sp
+                )
+            } else {
+                sims.forEach { sim ->
+                    val isSelected = preferredSimId == sim.subscriptionId
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 76.dp)
+                            .semantics {
+                                contentDescription = sim.displayName
+                                selected = isSelected
+                                role = Role.RadioButton
+                            }
+                            .clickable { onSelectSim(sim.subscriptionId) }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = isSelected, onClick = null)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(sim.displayName, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
+                            if (isSelected) {
+                                Text("Selected for DadPay", fontSize = 16.sp, color = DadPaySuccess)
+                            }
                         }
-                        .clickable { onSelectSim(sim.subscriptionId) }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(
-                        selected = isSelected,
-                        onClick = null
-                    )
-                    Text(
-                        text = sim.displayName,
-                        modifier = Modifier.weight(1f),
-                        fontSize = 21.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-            BigOutlinedButton(
-                text = "USE PHONE DEFAULT",
-                onClick = { onSelectSim(-1) },
-                height = 76,
-                selected = preferredSimId == null
-            )
-        }
-
-        Text("ADD A SAVED PERSON", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        OutlinedTextField(
-            value = newName,
-            onValueChange = { newName = it.take(40) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
-            singleLine = true,
-            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 21.sp),
-            placeholder = { Text("Name", fontSize = 20.sp) }
-        )
-        OutlinedTextField(
-            value = newAccount,
-            onValueChange = { newAccount = it.filter(Char::isDigit).take(10) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 76.dp)
-                .semantics { contentDescription = "Saved person's 10 digit bank account number" },
-            singleLine = true,
-            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 24.sp),
-            placeholder = { Text("10-digit account number", fontSize = 20.sp) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            BigOutlinedButton(
-                text = "GTBANK",
-                onClick = { newBank = BankType.GTBANK },
-                modifier = Modifier.weight(1f),
-                height = 76,
-                selected = newBank == BankType.GTBANK
-            )
-            BigOutlinedButton(
-                text = "OTHER BANK",
-                onClick = { newBank = BankType.OTHER_BANK },
-                modifier = Modifier.weight(1f),
-                height = 76,
-                selected = newBank == BankType.OTHER_BANK
-            )
-        }
-        BigActionButton(
-            text = "SAVE PERSON",
-            onClick = {
-                onAddBeneficiary(newName.trim(), newAccount, newBank)
-                newName = ""
-                newAccount = ""
-            },
-            height = 76,
-            enabled = newName.isNotBlank() && newAccount.length == 10
-        )
-
-        Text("SAVED PEOPLE", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        if (beneficiaries.isEmpty()) {
-            Text("No saved people.", fontSize = 19.sp)
-        } else {
-            beneficiaries.forEach { person ->
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(person.name, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                        Text(person.accountNumber, fontSize = 18.sp)
                     }
-                    BigOutlinedButton(
-                        text = "DELETE",
-                        onClick = { onDeleteBeneficiary(person.id) },
-                        modifier = Modifier.weight(0.8f),
-                        height = 76
-                    )
+                }
+                BigOutlinedButton(
+                    text = "USE PHONE DEFAULT SIM",
+                    onClick = { onSelectSim(-1) },
+                    height = 72,
+                    selected = preferredSimId == null
+                )
+                Text(
+                    "If Android cannot match the selected SIM to a call account, it may use the phone's default outgoing SIM. Always check the line shown by Android.",
+                    fontSize = 17.sp
+                )
+            }
+        }
+
+        SetupSection(number = "3", title = "SAVED PEOPLE") {
+            Text(
+                "Save frequently used recipients here. Leaving a name blank is not allowed for saved people; one-time transfers can be made from Send Money.",
+                fontSize = 18.sp
+            )
+            OutlinedTextField(
+                value = newName,
+                onValueChange = { newName = it.take(40) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+                singleLine = true,
+                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 21.sp),
+                label = { Text("Person's name", fontSize = 18.sp) },
+                placeholder = { Text("e.g. Mechanic", fontSize = 19.sp) }
+            )
+            OutlinedTextField(
+                value = newAccount,
+                onValueChange = { newAccount = it.filter(Char::isDigit).take(10) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp)
+                    .semantics { contentDescription = "Saved person's 10 digit bank account number" },
+                singleLine = true,
+                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 24.sp),
+                label = { Text("10-digit account number", fontSize = 18.sp) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            )
+            Text("${newAccount.length} / 10 digits", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                BigOutlinedButton(
+                    text = "GTBANK",
+                    onClick = { newBank = BankType.GTBANK },
+                    modifier = Modifier.weight(1f),
+                    height = 72,
+                    selected = newBank == BankType.GTBANK
+                )
+                BigOutlinedButton(
+                    text = "OTHER BANK",
+                    onClick = { newBank = BankType.OTHER_BANK },
+                    modifier = Modifier.weight(1f),
+                    height = 72,
+                    selected = newBank == BankType.OTHER_BANK
+                )
+            }
+            BigActionButton(
+                text = "SAVE PERSON",
+                onClick = {
+                    onAddBeneficiary(newName.trim(), newAccount, newBank)
+                    newName = ""
+                    newAccount = ""
+                },
+                height = 76,
+                enabled = newName.isNotBlank() && newAccount.length == 10
+            )
+            if (beneficiaries.isEmpty()) {
+                Text("No saved people yet.", fontSize = 19.sp)
+            } else {
+                beneficiaries.forEach { person ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(person.name, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                (if (person.bankType == BankType.GTBANK) "GTBank" else "Other bank") +
+                                    " · " + person.accountNumber,
+                                fontSize = 17.sp
+                            )
+                        }
+                        BigOutlinedButton(
+                            text = "DELETE",
+                            onClick = { pendingDelete = person },
+                            modifier = Modifier.weight(0.8f),
+                            height = 64
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SetupSection(
+    number: String,
+    title: String,
+    content: @Composable () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = DadPayWhite),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    number,
+                    modifier = Modifier.padding(end = 12.dp),
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = DadPaySuccess
+                )
+                Text(title, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+private fun PermissionLine(label: String, granted: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            if (granted) "ALLOWED" else "NEEDED",
+            modifier = Modifier.weight(0.42f),
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (granted) DadPaySuccess else DadPayCharcoal
+        )
+        Text(label, modifier = Modifier.weight(1f), fontSize = 19.sp)
     }
 }
