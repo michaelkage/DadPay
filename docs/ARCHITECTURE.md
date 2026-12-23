@@ -32,7 +32,6 @@ The arrow from Android to the carrier/bank is an operating-system hand-off. It i
 DadPay/
 ├── .github/workflows/
 │   ├── android.yml
-│   ├── keygen.yml
 │   ├── pages.yml
 │   └── release.yml
 ├── app/
@@ -186,12 +185,12 @@ The manual 737 report is deliberately user-entered. DadPay does not have a relia
 ### UI components and screens
 
 **`ui/components/BigButtons.kt`**
-- Reusable high-visibility button and choice controls.
-- Centralises large sizing and button styling so the primary actions remain visually consistent.
+- Reusable high-visibility action and outlined controls.
+- Centralises button sizing, neutral secondary surfaces and selected-state styling.
 
 **`ui/screens/HomeScreen.kt`**
-- Displays the primary DadPay actions.
-- Hosts the service diagnostics and carrier data-balance cards.
+- Places SEND MONEY first, followed by BUY DATA, TOP UP KUDA and CHECK BALANCE.
+- Groups service diagnostics and carrier data-balance shortcuts in a separate Phone & Network section below the banking actions.
 - Receives actions as callbacks; it does not directly access Android Telecom.
 
 **`ui/screens/BeneficiaryScreen.kt`**
@@ -210,15 +209,17 @@ The manual 737 report is deliberately user-entered. DadPay does not have a relia
 - Does not own SIM routing or the low-level call intent.
 
 **`ui/screens/SetupScreen.kt`**
-- Explains and requests the two phone permissions.
-- Displays SIM choices returned by the coordinator.
-- Allows the preferred SIM to be selected or cleared.
-- Exposes saved-beneficiary management through callbacks.
+- Groups setup into numbered sections for permissions, GTBank SIM selection and saved people.
+- Displays each permission state independently and only shows the request action while a permission is missing.
+- Labels the selected SIM and explains the Android default-SIM fallback when exact mapping cannot be applied.
+- Exposes saved-beneficiary management through callbacks and requires confirmation before deletion.
 
 **Theme files**
-- `ui/theme/Color.kt`: named colour constants.
-- `ui/theme/Type.kt`: Material typography scale, including large body and headline styles.
+- `ui/theme/Color.kt`: off-white, charcoal, GTBank orange, emerald, neutral border and status colours; no purple action colour.
+- `ui/theme/Type.kt`: readable Material typography with large body text and a more restrained weight hierarchy.
 - `ui/theme/Theme.kt`: assembles the palette and typography into the Compose Material theme.
+
+The screen hierarchy and visual decisions are recorded in [docs/UX.md](UX.md).
 
 ## 4. Manifest permissions
 

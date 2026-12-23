@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,7 +27,6 @@ import com.dadpay.ui.components.ServiceStatusCard
 import com.dadpay.ui.components.DataBalanceShortcutsCard
 import com.dadpay.ui.theme.DadPayCharcoal
 import com.dadpay.ui.theme.DadPayOrange
-import com.dadpay.ui.theme.DadPayPurple
 
 @Composable
 fun HomeScreen(
@@ -43,69 +43,91 @@ fun HomeScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "Hello, Dad",
-                modifier = Modifier.weight(1f),
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
-                color = DadPayCharcoal
-            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    text = "Hello, Dad",
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = DadPayCharcoal
+                )
+                Text(
+                    text = "What would you like to do?",
+                    fontSize = 19.sp,
+                    color = DadPayCharcoal
+                )
+            }
             BigOutlinedButton(
-                text = "⚙ SETUP",
+                text = "SETUP",
                 onClick = onSetup,
-                modifier = Modifier.width(132.dp),
+                modifier = Modifier.width(112.dp),
                 height = 56
             )
         }
 
+        Text(
+            text = "BANKING",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = DadPayCharcoal
+        )
+        DashboardActionCard(
+            title = "SEND MONEY",
+            subtitle = "Choose a saved person or enter an account",
+            onClick = onSendMoney,
+            color = DadPayOrange,
+            height = 112
+        )
+        DashboardActionCard(
+            title = "BUY DATA",
+            subtitle = "Open the GTBank data menu",
+            onClick = { onDial(UssdEngine.BUY_DATA) },
+            color = DadPayCharcoal,
+            height = 82,
+            outlined = true
+        )
+        DashboardActionCard(
+            title = "TOP UP KUDA",
+            subtitle = "Prepare a Kuda top-up through GTBank",
+            onClick = onTopUpKuda,
+            color = DadPayOrange,
+            height = 82,
+            outlined = true
+        )
+        DashboardActionCard(
+            title = "CHECK BALANCE",
+            subtitle = "Open the GTBank balance menu",
+            onClick = { onDial(UssdEngine.CHECK_BALANCE) },
+            color = DadPayCharcoal,
+            height = 82,
+            outlined = true
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
+        HorizontalDivider()
+        Text(
+            text = "PHONE & NETWORK",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = DadPayCharcoal
+        )
+        Text(
+            text = "These checks are optional. They do not confirm whether a bank transaction will succeed.",
+            fontSize = 17.sp,
+            color = DadPayCharcoal
+        )
         ServiceStatusCard(
             preferredSimId = preferredSimId,
             onCheckGtBank = { onDial("*737#") }
         )
-
         DataBalanceShortcutsCard(
             sims = sims,
             onDialOnSim = onDialOnSim
-        )
-
-        DashboardActionCard(
-            title = "SEND MONEY",
-            subtitle = "Transfer to a saved person or new account",
-            onClick = onSendMoney,
-            color = DadPayOrange,
-            height = 110
-        )
-
-        DashboardActionCard(
-            title = "BUY DATA",
-            subtitle = "Open GTBank data menu",
-            onClick = { onDial(UssdEngine.BUY_DATA) },
-            color = DadPayCharcoal,
-            height = 88,
-            outlined = true
-        )
-
-        DashboardActionCard(
-            title = "TOP UP KUDA",
-            subtitle = "Add money to your Kuda account",
-            onClick = onTopUpKuda,
-            color = DadPayPurple,
-            height = 88
-        )
-
-        DashboardActionCard(
-            title = "CHECK BALANCE",
-            subtitle = "Check your GTBank account balance",
-            onClick = { onDial(UssdEngine.CHECK_BALANCE) },
-            color = DadPayCharcoal,
-            height = 88,
-            outlined = true
         )
     }
 }

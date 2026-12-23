@@ -39,11 +39,11 @@ DadPay is a native Android application for preparing common GTBank USSD actions,
 
 ## Screens and user flow
 
-1. **Home** — primary actions, service diagnostics and carrier data-balance shortcuts.
+1. **Home** — SEND MONEY is the first and strongest action. BUY DATA, TOP UP KUDA and CHECK BALANCE follow; optional diagnostics and carrier-balance shortcuts sit in a separate phone/network section below.
 2. **Beneficiaries** — list of locally saved recipients.
 3. **New recipient** — enter a name, account number and bank type; a recipient can also be used once without saving.
 4. **Amount** — enter the amount, review the destination and acknowledge the safety prompt before DadPay launches the USSD string.
-5. **Setup** — grant phone permissions, choose the preferred GTBank SIM and manage saved beneficiaries.
+5. **Setup** — a numbered setup flow groups phone permissions, GTBank SIM selection and saved people. Deleting a saved person requires confirmation.
 
 The app does not complete the transaction after opening USSD. The user must read the bank's prompt, verify the recipient and amount, and complete or cancel the process in the native carrier interface.
 
@@ -80,7 +80,7 @@ Amount screen validates input
 Review dialog shows recipient, bank and amount
           |
           v
-User explicitly acknowledges and taps continue
+User explicitly acknowledges and opens the bank USSD interface
           |
           v
 UssdEngine builds the shortcode

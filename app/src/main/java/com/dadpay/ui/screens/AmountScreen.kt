@@ -55,15 +55,15 @@ fun AmountScreen(
     val formattedAmount = amountDigits.toLongOrNull()?.let {
         NumberFormat.getIntegerInstance(Locale.US).format(it)
     }.orEmpty()
-    val header = if (mode == TransactionMode.KUDA_TOPUP) {
-        "Top Up Kuda Account"
+    val isKuda = mode == TransactionMode.KUDA_TOPUP
+    val header = if (isKuda) {
+        "Top up Kuda"
     } else {
         "Sending to " + (recipientName?.takeIf { it.isNotBlank() } ?: "new account")
     }
     val formattedAccount = accountNumber?.takeIf { it.length == 10 }?.let {
         it.substring(0, 4) + " " + it.substring(4, 7) + " " + it.substring(7, 10)
     }.orEmpty()
-    val isKuda = mode == TransactionMode.KUDA_TOPUP
 
     if (showConfirmation) {
         AlertDialog(
@@ -73,67 +73,58 @@ fun AmountScreen(
             },
             title = {
                 Text(
-                    text = if (isKuda) "Confirm Kuda top-up" else "Check transfer details",
+                    text = if (isKuda) "Review Kuda top-up" else "Review transfer",
                     fontSize = 25.sp,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Column(
-                    modifier = Modifier
-                        .heightIn(max = 320.dp)
-                        .verticalScroll(rememberScrollState()),
+                    modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    Text("AMOUNT", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     Text(
-                        text = "Amount: ₦$formattedAmount",
-                        fontSize = 23.sp,
-                        fontWeight = FontWeight.Bold,
+                        "₦$formattedAmount",
+                        fontSize = 29.sp,
+                        fontWeight = FontWeight.ExtraBold,
                         color = DadPayCharcoal
                     )
                     if (!isKuda) {
+                        Text("RECIPIENT", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "Recipient: " + (recipientName?.ifBlank { "New account" } ?: "New account"),
-                            fontSize = 20.sp
-                        )
-                        Text("Bank: " + (bankLabel ?: "Not selected"), fontSize = 20.sp)
-                        Text(
-                            "Account: $formattedAccount",
+                            recipientName?.ifBlank { "One-time recipient" } ?: "One-time recipient",
                             fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold
                         )
+                        Text("BANK  ·  ${bankLabel ?: "Not selected"}", fontSize = 18.sp)
+                        Text("ACCOUNT  ·  $formattedAccount", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "DadPay cannot verify the account name. Check the recipient name shown by your bank in the USSD screen before entering your PIN. Cancel the bank prompt if it does not match.",
-                            fontSize = 20.sp
+                            "DadPay has not verified who owns this account. After the bank menu opens, compare the name shown by GTBank with the person you intend to pay. Cancel the bank session if it does not match.",
+                            fontSize = 18.sp
                         )
                     } else {
                         Text(
-                            "This uses GTBank biller code 416, which has not been independently verified. Confirm the biller and recipient details in the GTBank menu before entering your PIN.",
-                            fontSize = 20.sp
+                            "This shortcut uses GTBank biller code 416. That code has not been independently verified. Check the biller and recipient details in the GTBank menu before entering your PIN.",
+                            fontSize = 18.sp
                         )
                     }
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 64.dp)
-                            .toggleable(
-                                value = detailsChecked,
-                                role = Role.Checkbox,
-                                onValueChange = { detailsChecked = it }
-                            ),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).toggleable(
+                            value = detailsChecked,
+                            role = Role.Checkbox,
+                            onValueChange = { detailsChecked = it }
+                        ),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Checkbox(
-                            checked = detailsChecked,
-                            onCheckedChange = null
-                        )
+                        Checkbox(checked = detailsChecked, onCheckedChange = null)
                         Text(
                             text = if (isKuda) {
-                                "I understand the biller code is unverified"
+                                "I understand this Kuda biller code is unverified"
                             } else {
                                 "I checked the amount and account number"
                             },
-                            fontSize = 18.sp
+                            fontSize = 17.sp
                         )
                     }
                 }
@@ -147,7 +138,7 @@ fun AmountScreen(
                         onDial(amountDigits)
                     }
                 ) {
-                    Text("CONTINUE TO BANK", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("OPEN BANK USSD", fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
@@ -156,51 +147,33 @@ fun AmountScreen(
                         showConfirmation = false
                         detailsChecked = false
                     }
-                ) {
-                    Text("CANCEL", fontSize = 18.sp)
-                }
+                ) { Text("GO BACK", fontSize = 17.sp) }
             }
         )
     }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         BackHeader(title = "Amount", onBack = onBack)
-
-        Text(
-            text = header,
-            fontSize = 25.sp,
-            fontWeight = FontWeight.Bold,
-            color = DadPayCharcoal
-        )
+        Text(header, fontSize = 25.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
         if (!isKuda) {
             Text(
-                text = (bankLabel ?: "Bank") + "  •  " + formattedAccount,
+                text = (bankLabel ?: "Bank") + "  ·  " + formattedAccount,
                 fontSize = 19.sp,
                 color = DadPayCharcoal
             )
         }
-
-        Text(
-            text = "AMOUNT",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = DadPayCharcoal
-        )
+        Text("AMOUNT IN NAIRA", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
         OutlinedTextField(
             value = formattedAmount,
             onValueChange = { input ->
                 amountDigits = input.filter(Char::isDigit).take(9).trimStart('0')
                 detailsChecked = false
             },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 88.dp)
+            modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp)
                 .semantics { contentDescription = "Amount in Nigerian naira" },
             textStyle = androidx.compose.ui.text.TextStyle(
                 fontSize = 42.sp,
@@ -208,25 +181,13 @@ fun AmountScreen(
                 color = DadPayCharcoal
             ),
             singleLine = true,
-            prefix = {
-                Text("₦", fontSize = 36.sp, fontWeight = FontWeight.Bold)
-            },
+            prefix = { Text("₦", fontSize = 36.sp, fontWeight = FontWeight.Bold) },
             placeholder = { Text("0", fontSize = 42.sp) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
-
-        Text(
-            text = "QUICK AMOUNTS",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = DadPayCharcoal
-        )
-
+        Text("COMMON AMOUNTS", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 QuickAmountButton("₦1,000", "1000", Modifier.weight(1f)) {
                     amountDigits = it
                     detailsChecked = false
@@ -236,10 +197,7 @@ fun AmountScreen(
                     detailsChecked = false
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 QuickAmountButton("₦5,000", "5000", Modifier.weight(1f)) {
                     amountDigits = it
                     detailsChecked = false
@@ -250,16 +208,15 @@ fun AmountScreen(
                 }
             }
         }
-
         BigActionButton(
-            text = "REVIEW BEFORE DIAL",
+            text = "REVIEW TRANSFER",
             onClick = {
                 detailsChecked = false
                 showConfirmation = true
             },
             modifier = Modifier.padding(top = 4.dp),
             color = DadPayEmerald,
-            height = 88,
+            height = 84,
             enabled = amountDigits.toLongOrNull()?.let { it > 0L } == true
         )
     }
@@ -272,10 +229,5 @@ private fun QuickAmountButton(
     modifier: Modifier,
     onSelect: (String) -> Unit
 ) {
-    BigOutlinedButton(
-        text = label,
-        onClick = { onSelect(value) },
-        modifier = modifier,
-        height = 64
-    )
+    BigOutlinedButton(text = label, onClick = { onSelect(value) }, modifier = modifier, height = 64)
 }

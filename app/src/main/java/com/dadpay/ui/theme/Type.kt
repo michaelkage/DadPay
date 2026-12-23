@@ -7,38 +7,38 @@ import androidx.compose.ui.unit.sp
 
 val DadPayTypography = Typography(
     displaySmall = TextStyle(
-        fontSize = 42.sp,
-        lineHeight = 50.sp,
+        fontSize = 40.sp,
+        lineHeight = 48.sp,
         fontWeight = FontWeight.ExtraBold
     ),
     headlineMedium = TextStyle(
-        fontSize = 32.sp,
-        lineHeight = 40.sp,
+        fontSize = 30.sp,
+        lineHeight = 37.sp,
         fontWeight = FontWeight.Bold
     ),
     titleLarge = TextStyle(
-        fontSize = 28.sp,
-        lineHeight = 34.sp,
+        fontSize = 26.sp,
+        lineHeight = 33.sp,
         fontWeight = FontWeight.Bold
     ),
     titleMedium = TextStyle(
-        fontSize = 24.sp,
-        lineHeight = 30.sp,
-        fontWeight = FontWeight.Bold
+        fontSize = 22.sp,
+        lineHeight = 29.sp,
+        fontWeight = FontWeight.SemiBold
     ),
     bodyLarge = TextStyle(
-        fontSize = 22.sp,
+        fontSize = 21.sp,
         lineHeight = 29.sp,
         fontWeight = FontWeight.Normal
     ),
     bodyMedium = TextStyle(
-        fontSize = 20.sp,
-        lineHeight = 27.sp,
+        fontSize = 19.sp,
+        lineHeight = 26.sp,
         fontWeight = FontWeight.Normal
     ),
     labelLarge = TextStyle(
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        fontWeight = FontWeight.Bold
+        fontSize = 20.sp,
+        lineHeight = 26.sp,
+        fontWeight = FontWeight.SemiBold
     )
 )
