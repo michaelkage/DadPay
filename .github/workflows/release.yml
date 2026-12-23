@@ -46,23 +46,36 @@ jobs:
       - name: Restore private signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          # GitHub secret values may contain copied line breaks or spaces.
-          # Strip whitespace, decode, then validate the keystore with its password.
-          CLEAN_BASE64="$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]')"
+          # Normalize mobile-editor copy artifacts (BOM, whitespace, URL-safe alphabet).
+          CLEAN_BASE64="$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | sed 's/-/+/g; s/_/\\//g' | LC_ALL=C tr -cd 'A-Za-z0-9+/=')"
           if [[ -z "$CLEAN_BASE64" ]]; then
-            echo "::error::ANDROID_KEYSTORE_BASE64 is empty."
+            echo "::error::ANDROID_KEYSTORE_BASE64 is empty after normalization."
             exit 1
           fi
-          if ! printf '%s' "$CLEAN_BASE64" | base64 --decode > "$RUNNER_TEMP/dadpay-release.jks"; then
-            echo "::error::ANDROID_KEYSTORE_BASE64 is malformed. Re-copy the complete contents of keystore_base64.txt into that repository secret."
+
+          # Restore omitted terminal padding where possible; never expose the secret.
+          REMAINDER=$(( ${#CLEAN_BASE64} % 4 ))
+          if [[ "$REMAINDER" -eq 1 ]]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 has an impossible Base64 length. The copied value is incomplete; copy the full file again."
+            exit 1
+          elif [[ "$REMAINDER" -eq 2 ]]; then
+            CLEAN_BASE64+="=="
+          elif [[ "$REMAINDER" -eq 3 ]]; then
+            CLEAN_BASE64+="="
+          fi
+
+          echo "Normalized keystore payload: ${#CLEAN_BASE64} Base64 characters."
+          if ! printf '%s' "$CLEAN_BASE64" | base64 --decode --ignore-garbage > "$RUNNER_TEMP/dadpay-release.jks"; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 could not be decoded. The secret may be truncated; re-copy the complete keystore_base64.txt file."
             exit 1
           fi
           test -s "$RUNNER_TEMP/dadpay-release.jks"
           chmod 600 "$RUNNER_TEMP/dadpay-release.jks"
           if ! keytool -list -keystore "$RUNNER_TEMP/dadpay-release.jks" -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
-            echo "::error::Decoded file is not the DadPay keystore, or ANDROID_KEYSTORE_PASSWORD does not match it. Check both secrets against the same generated bundle."
+            echo "::error::Decoded data is not a valid DadPay keystore, or ANDROID_KEYSTORE_PASSWORD does not match it. Verify both values came from the same downloaded signing bundle."
             exit 1
           fi
           echo "Keystore decoded and integrity-checked successfully."
