@@ -283,7 +283,7 @@ No single one proves the others. For example, a phone can have no mobile data bu
 - Uploads signed artifacts.
 - Publishes a GitHub Release only for a tag event. A manual run is a signed build, not a public release.
 
-The keystore is not stored in Git. The same signing identity must be retained for future updates.
+The keystore is not stored in Git. The same signing identity must be retained for future updates. The one-time signing-key generator used during initial setup is intentionally not part of the ongoing repository workflows; it was removed after the signing material was provisioned. Do not recreate or rotate the key casually.
 
 ### GitHub Pages — `.github/workflows/pages.yml`
 
