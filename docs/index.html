@@ -3,112 +3,312 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="theme-color" content="#111b17">
   <meta name="description" content="DadPay — a transparent, offline-first Android USSD launcher with accessible controls and explicit SIM routing.">
-  <title>DadPay — Banking, made deliberate.</title>
+  <title>DadPay — Banking, without the guesswork.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <style>
-    :root{--paper:#f5f1e8;--ink:#171914;--muted:#62645d;--orange:#e65b18;--orange-dark:#a83a0b;--green:#176b43;--line:#d9d2c5;--white:#fffdf8;--shadow:0 22px 60px rgba(30,26,18,.10)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em;font-size:1.25rem}.mark{width:38px;height:38px;border-radius:12px;background:var(--orange);color:white;display:grid;place-items:center;font-size:1.35rem;font-weight:900;box-shadow:4px 4px 0 var(--ink)}nav{display:flex;gap:25px;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--orange-dark)}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;padding:86px 0 76px}.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dark);font-weight:850}.hero h1{font-size:clamp(3.5rem,8vw,6.8rem);line-height:.91;letter-spacing:-.085em;margin:18px 0 24px;max-width:700px}.hero h1 span{color:var(--orange)}.lead{font-size:1.2rem;max-width:570px;color:#454740}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:8px;font-weight:800;border:1px solid var(--ink);transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}.primary{background:var(--orange);border-color:var(--orange);color:white}.secondary{background:transparent}.stamp{font-size:.82rem;color:var(--muted);margin-top:18px}.device{background:var(--ink);border-radius:34px;padding:14px;box-shadow:var(--shadow);max-width:390px;margin-left:auto;transform:rotate(2deg)}.screen{background:#fbfaf5;border-radius:24px;padding:22px 18px;min-height:490px}.screen-head{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:1.1rem}.live{font-size:.65rem;letter-spacing:.1em;color:var(--green);font-weight:900}.balance{margin:25px 0 18px;padding:20px;border-radius:16px;background:#f0e9dc;border:1px solid #ded4c4}.balance small{color:var(--muted);font-weight:700}.balance strong{display:block;font-size:2.25rem;letter-spacing:-.06em;margin-top:4px}.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:16px 12px;border-radius:13px;background:white;border:1px solid #dcd7cc;font-weight:800;min-height:90px}.tile b{display:block;font-size:1.35rem;color:var(--orange);margin-bottom:5px}.diag{margin-top:14px;padding:15px;border-radius:13px;background:#e8f0e9;color:#174b32;font-size:.83rem;font-weight:750}.diag span{display:block;color:#506456;font-weight:500}.section{padding:72px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.section h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.065em;line-height:1;margin:10px 0}.section-head p{max-width:470px;color:var(--muted);margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px}.num{font-size:.78rem;color:var(--orange-dark);font-weight:900;letter-spacing:.12em}.card h3{font-size:1.25rem;letter-spacing:-.035em;margin:12px 0 8px}.card p{color:var(--muted);margin:0}.principles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.principle{padding:23px 24px;border-left:4px solid var(--green);background:#e9eee6;border-radius:0 12px 12px 0}.principle h3{margin:0 0 6px;font-size:1.1rem}.principle p{margin:0;color:#4e5d50}.codebox{background:#1c201c;color:#f5f1e8;border-radius:16px;padding:26px;overflow:auto}.codebox .label{color:#ff9a62;font-size:.72rem;letter-spacing:.13em;font-weight:900}.codebox pre{font: .9rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;margin:14px 0 0;color:#e8e7df}.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.split p{color:var(--muted)}.links{display:grid;gap:10px}.linkrow{display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--white);border:1px solid var(--line);padding:16px 18px;border-radius:10px;font-weight:750}.linkrow:hover{border-color:var(--orange);color:var(--orange-dark)}.linkrow small{display:block;color:var(--muted);font-weight:500}.warning{background:#fff0df;border:1px solid #e9c49d;border-radius:12px;padding:18px 20px;color:#6b3414}.footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:var(--ink)}@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:58px 0}.device{margin:0 auto;transform:none;width:min(100%,390px)}.grid3{grid-template-columns:1fr}.principles,.split{grid-template-columns:1fr}.section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:15px}.hero h1{font-size:clamp(3.3rem,16vw,5.2rem)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    :root {
+      color-scheme: light;
+      --ink: #142019;
+      --forest: #14271f;
+      --forest-2: #1d382b;
+      --paper: #f6f4ed;
+      --white: #fffefa;
+      --muted: #69746b;
+      --line: #e2e4da;
+      --orange: #f06a32;
+      --orange-dark: #c94b1d;
+      --lime: #d5ed85;
+      --mint: #dcefe2;
+      --shadow: 0 24px 80px rgba(13, 29, 20, .14);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; border-radius: 6px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .icon { width: 20px; height: 20px; stroke-width: 1.9; flex: 0 0 auto; }
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-lg { width: 25px; height: 25px; }
+    .topbar { position: absolute; inset: 0 0 auto; z-index: 5; color: #fff; }
+    .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.13); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.05em; font-size: 1.35rem; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: var(--forest); background: var(--lime); }
+    .brand-mark .icon { width: 22px; height: 22px; stroke-width: 2.5; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: rgba(255,255,255,.72); font-size: .9rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; font-size: .88rem; font-weight: 700; transition: .2s ease; }
+    .nav-cta:hover { background: #fff; color: var(--forest); transform: translateY(-2px); }
+    .hero { position: relative; overflow: hidden; background: var(--forest); color: #fff; min-height: 760px; padding: 170px 0 105px; }
+    .hero:before { content: ""; position: absolute; width: 760px; height: 760px; right: -230px; top: 80px; border: 1px solid rgba(213,237,133,.12); border-radius: 50%; box-shadow: 0 0 0 70px rgba(213,237,133,.025), 0 0 0 140px rgba(213,237,133,.02); }
+    .hero:after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .13; background-image: radial-gradient(rgba(255,255,255,.45) .65px, transparent .65px); background-size: 18px 18px; mask-image: linear-gradient(90deg, black, transparent 70%); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 60px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--lime); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 800; }
+    .eyebrow:before { content: ""; width: 27px; height: 2px; background: var(--orange); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    h1 { max-width: 690px; margin: 23px 0 22px; font-size: clamp(3.7rem, 7.3vw, 6.5rem); line-height: .98; letter-spacing: -.085em; font-weight: 600; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .hero-copy { max-width: 560px; color: rgba(255,255,255,.72); font-size: 1.13rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 19px; border-radius: 12px; font-size: .91rem; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
+    .button-primary { background: var(--orange); color: white; }
+    .button-primary:hover { background: #ff7a43; }
+    .button-ghost { color: white; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); }
+    .button-ghost:hover { background: rgba(255,255,255,.1); }
+    .hero-meta { display: flex; align-items: center; gap: 19px; flex-wrap: wrap; margin-top: 28px; color: rgba(255,255,255,.52); font-size: .77rem; font-weight: 600; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta .icon { width: 15px; height: 15px; color: var(--lime); }
+    .visual { position: relative; min-height: 510px; display: grid; place-items: center; }
+    .glow { position: absolute; width: 390px; height: 390px; border-radius: 50%; background: radial-gradient(circle, rgba(240,106,50,.22), transparent 68%); filter: blur(8px); }
+    .phone { position: relative; z-index: 2; width: min(330px, 80vw); padding: 10px; border-radius: 38px; background: #080f0c; border: 1px solid rgba(255,255,255,.28); box-shadow: 0 38px 90px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.08); transform: rotate(3deg); }
+    .phone-screen { min-height: 520px; overflow: hidden; padding: 20px 17px 18px; border-radius: 29px; color: var(--ink); background: #f7f7f1; }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; font-family: "Space Grotesk"; font-weight: 700; font-size: 1.08rem; }
+    .ready { display: inline-flex; align-items: center; gap: 6px; color: #26764c; font-family: "DM Sans"; font-size: .62rem; letter-spacing: .1em; font-weight: 800; }
+    .ready:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #37a66b; box-shadow: 0 0 0 4px #dff2e5; }
+    .phone-intro { margin: 22px 0 14px; padding: 17px; border-radius: 17px; background: var(--forest); color: white; }
+    .phone-intro small { color: var(--lime); font-size: .62rem; font-weight: 800; letter-spacing: .13em; }
+    .phone-intro strong { display: block; margin: 7px 0 3px; font-family: "Space Grotesk"; font-size: 1.6rem; letter-spacing: -.06em; }
+    .phone-intro span { color: rgba(255,255,255,.65); font-size: .7rem; }
+    .quick-label { margin: 18px 0 10px; font-size: .66rem; color: #798078; letter-spacing: .1em; font-weight: 800; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .quick { min-height: 94px; padding: 13px; border: 1px solid #e1e4da; border-radius: 13px; background: #fff; }
+    .quick-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: #fff0e8; color: var(--orange-dark); margin-bottom: 9px; }
+    .quick-icon .icon { width: 17px; height: 17px; }
+    .quick strong { display: block; font-size: .73rem; }
+    .quick small { color: #818980; font-size: .59rem; }
+    .phone-status { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding: 12px; border-radius: 12px; background: #e8f1e8; color: #24553a; }
+    .phone-status .icon { width: 19px; height: 19px; }
+    .phone-status strong { display: block; font-size: .66rem; }
+    .phone-status small { display: block; color: #66806c; font-size: .58rem; }
+    .float-card { position: absolute; z-index: 3; display: flex; align-items: center; gap: 11px; padding: 13px 15px; border-radius: 14px; color: var(--ink); background: var(--white); box-shadow: 0 16px 45px rgba(0,0,0,.2); }
+    .float-card .bubble { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; background: var(--mint); color: #26764c; }
+    .float-card strong { display: block; font-size: .75rem; }
+    .float-card small { display: block; color: var(--muted); font-size: .63rem; }
+    .float-one { left: -12px; top: 78px; }
+    .float-two { right: -18px; bottom: 60px; }
+    .section { padding: 105px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 40px; }
+    .section-kicker { color: var(--orange-dark); text-transform: uppercase; letter-spacing: .15em; font-size: .7rem; font-weight: 800; }
+    h2 { margin: 12px 0 0; max-width: 620px; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.075em; font-weight: 600; }
+    .section-head p { max-width: 430px; margin: 0 0 4px; color: var(--muted); font-size: 1rem; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .step { position: relative; overflow: hidden; min-height: 275px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: transform .2s, box-shadow .2s; }
+    .step:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .step-number { position: absolute; top: 23px; right: 26px; color: #c8cec3; font-family: "Space Grotesk"; font-size: 1.1rem; font-weight: 700; }
+    .step-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 42px; border-radius: 17px; background: #fff0e8; color: var(--orange-dark); }
+    .step h3 { margin: 0 0 9px; font-size: 1.32rem; letter-spacing: -.045em; }
+    .step p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .trust { background: #e9eee5; }
+    .trust-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 75px; align-items: start; }
+    .trust-copy p { max-width: 440px; margin-top: 20px; color: #59665c; }
+    .trust-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .trust-item { padding: 21px; border: 1px solid rgba(20,32,25,.1); border-radius: 16px; background: rgba(255,255,255,.58); }
+    .trust-item .icon { color: #2b7b4c; margin-bottom: 14px; }
+    .trust-item strong { display: block; margin-bottom: 5px; font-family: "Space Grotesk"; font-size: 1rem; }
+    .trust-item p { margin: 0; color: #68736a; font-size: .82rem; }
+    .engineering { background: var(--white); }
+    .engineering-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .flow-card { padding: 30px; border-radius: var(--radius); color: white; background: var(--forest); }
+    .flow-card .section-kicker { color: var(--lime); }
+    .flow-card h3 { margin: 12px 0 22px; font-size: 1.55rem; letter-spacing: -.05em; }
+    .flow { display: grid; gap: 8px; }
+    .flow-row { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.055); font-size: .84rem; font-weight: 600; }
+    .flow-row .icon { width: 18px; height: 18px; color: var(--lime); }
+    .flow-arrow { margin-left: 18px; color: rgba(255,255,255,.35); height: 11px; }
+    .engineering-notes { display: grid; gap: 12px; }
+    .note { display: flex; gap: 15px; padding: 21px; border: 1px solid var(--line); border-radius: 16px; }
+    .note-icon { display: grid; place-items: center; width: 43px; height: 43px; flex: 0 0 auto; border-radius: 13px; color: #28794b; background: var(--mint); }
+    .note h3 { margin: 0 0 4px; font-size: 1rem; letter-spacing: -.025em; }
+    .note p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .caution { display: flex; gap: 15px; align-items: flex-start; margin-top: 23px; padding: 19px 22px; border: 1px solid #f1d1b8; border-radius: 15px; background: #fff2e8; color: #79411f; }
+    .caution .icon { color: var(--orange-dark); margin-top: 2px; }
+    .caution p { margin: 0; font-size: .87rem; }
+    .docs { background: var(--paper); }
+    .doc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
+    .doc-link { display: flex; align-items: center; gap: 15px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); transition: .2s ease; }
+    .doc-link:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 13px 30px rgba(20,32,25,.07); }
+    .doc-icon { display: grid; place-items: center; width: 43px; height: 43px; flex: 0 0 auto; border-radius: 13px; color: var(--orange-dark); background: #fff0e8; }
+    .doc-link strong { display: block; font-size: .87rem; }
+    .doc-link small { display: block; color: var(--muted); font-size: .73rem; }
+    .doc-link > .icon { width: 17px; margin-left: auto; color: #929a90; }
+    .closing { padding: 72px 0; color: white; background: var(--forest-2); }
+    .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .closing h2 { max-width: 650px; font-size: clamp(2.3rem,4vw,3.5rem); }
+    .closing p { margin: 12px 0 0; color: rgba(255,255,255,.65); }
+    footer { padding: 27px 0; color: #748075; background: #101b15; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-brand { color: white; font-family: "Space Grotesk"; font-weight: 700; letter-spacing: -.03em; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--lime); }
+    @media (max-width: 900px) {
+      .hero { min-height: auto; padding: 145px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-copy { max-width: 650px; }
+      .visual { min-height: 560px; }
+      .float-one { left: 7%; }
+      .float-two { right: 5%; }
+      .trust-grid { grid-template-columns: 1fr; gap: 35px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 17px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 34px, 1160px); }
+      .nav { min-height: 72px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 9px 12px; font-size: .78rem; }
+      .hero { padding-top: 125px; }
+      h1 { font-size: clamp(3.45rem, 16vw, 5.3rem); }
+      .hero-copy { font-size: 1rem; }
+      .hero-meta { gap: 12px; }
+      .visual { min-height: 520px; }
+      .phone { width: min(315px, 83vw); }
+      .float-card { padding: 10px 11px; }
+      .float-one { left: -3px; top: 48px; }
+      .float-two { right: -3px; bottom: 38px; }
+      .section { padding: 72px 0; }
+      .steps, .engineering-grid, .doc-grid { grid-template-columns: 1fr; }
+      .step { min-height: 230px; }
+      .step-icon { margin-bottom: 25px; }
+      .trust-list { grid-template-columns: 1fr 1fr; }
+      .closing-inner { display: block; }
+      .closing .button { margin-top: 25px; }
+    }
+    @media (max-width: 390px) { .trust-list { grid-template-columns: 1fr; } .hero-actions .button { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="./" aria-label="DadPay home"><span class="mark">D</span> DADPAY</a>
-  <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#principles">Principles</a><a href="#engineering">Engineering</a><a href="#docs">Documentation</a></nav>
-  <a class="btn secondary" href="https://github.com/michaelkage/DadPay">View source ↗</a>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="DadPay home"><span class="brand-mark"><i data-lucide="wallet-cards" class="icon"></i></span><span>dadpay</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#workflow">How it works</a><a href="#trust">Trust & safety</a><a href="#engineering">Engineering</a><a href="#docs">Documentation</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/michaelkage/DadPay">Explore source <i data-lucide="arrow-up-right" class="icon icon-sm"></i></a>
+  </div>
 </header>
-<main>
-  <section class="wrap hero">
-    <div>
-      <div class="eyebrow">Native Android · Offline-first · Built for clarity</div>
-      <h1>Banking,<br><span>made</span><br>deliberate.</h1>
-      <p class="lead">A straightforward USSD launcher for everyday banking actions. Big controls, clear review steps and honest SIM-routing behaviour — with the source code open for inspection.</p>
-      <div class="actions"><a class="btn primary" href="https://github.com/michaelkage/DadPay/actions">View build history ↗</a><a class="btn secondary" href="https://github.com/michaelkage/DadPay/blob/main/docs/ARCHITECTURE.md">Read the architecture ↗</a></div>
-      <p class="stamp">Kotlin · Jetpack Compose · Android API 26+ · No DadPay backend</p>
-    </div>
-    <div class="device" aria-label="Illustrative DadPay interface preview">
-      <div class="screen">
-        <div class="screen-head"><span>DadPay</span><span class="live">● READY</span></div>
-        <div class="balance"><small>YOUR BANKING SHORTCUTS</small><strong>Simple. Clear.</strong><small>Review every action before dialing.</small></div>
-        <div class="tile-grid">
-          <div class="tile"><b>↗</b>Send money</div>
-          <div class="tile"><b>▤</b>Buy data</div>
-          <div class="tile"><b>＋</b>Kuda top-up</div>
-          <div class="tile"><b>◎</b>Check balance</div>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">A calmer way to use USSD banking</div>
+        <h1>Banking,<br><em>without</em> the<br>guesswork.</h1>
+        <p class="hero-copy">DadPay makes everyday USSD actions easier to prepare and review. Bigger controls. Clearer steps. Deliberate SIM routing. And source code that can be inspected instead of blindly trusted.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/michaelkage/DadPay/actions">Explore build history <i data-lucide="arrow-up-right" class="icon icon-sm"></i></a>
+          <a class="button button-ghost" href="https://github.com/michaelkage/DadPay/blob/main/docs/ARCHITECTURE.md">Read the architecture <i data-lucide="book-open" class="icon icon-sm"></i></a>
         </div>
-        <div class="diag">● SERVICE CHECKS <span>Internet · SIM signal · 737 response report</span></div>
-        <p style="font-size:.72rem;color:#62645d;margin:15px 2px 0">Illustrative layout — not a screenshot of a running build.</p>
+        <div class="hero-meta">
+          <span><i data-lucide="smartphone" class="icon"></i> Native Android</span>
+          <span><i data-lucide="wifi-off" class="icon"></i> Offline-first</span>
+          <span><i data-lucide="shield-check" class="icon"></i> No DadPay backend</span>
+        </div>
+      </div>
+      <div class="visual" aria-label="Illustrative DadPay app interface">
+        <div class="glow"></div>
+        <div class="float-card float-one"><span class="bubble"><i data-lucide="check-check" class="icon"></i></span><span><strong>Review first</strong><small>Nothing dials by accident</small></span></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top"><span>Good afternoon.</span><span class="ready">READY</span></div>
+            <div class="phone-intro"><small>YOUR BANKING, SIMPLIFIED</small><strong>Make it clear.</strong><span>Choose an action to get started.</span></div>
+            <div class="quick-label">QUICK ACTIONS</div>
+            <div class="quick-grid">
+              <div class="quick"><span class="quick-icon"><i data-lucide="send" class="icon"></i></span><strong>Send money</strong><small>Review before dialing</small></div>
+              <div class="quick"><span class="quick-icon"><i data-lucide="signal" class="icon"></i></span><strong>Buy data</strong><small>Open bank menu</small></div>
+              <div class="quick"><span class="quick-icon"><i data-lucide="wallet" class="icon"></i></span><strong>Kuda top-up</strong><small>Configured shortcut</small></div>
+              <div class="quick"><span class="quick-icon"><i data-lucide="landmark" class="icon"></i></span><strong>Balance</strong><small>Check with GTBank</small></div>
+            </div>
+            <div class="phone-status"><i data-lucide="activity" class="icon"></i><span><strong>Connection diagnostics</strong><small>Network · SIM signal · 737 response</small></span></div>
+            <p style="margin:12px 2px 0;text-align:center;color:#879087;font-size:.58rem">Illustrative product preview · not a live screenshot</p>
+          </div>
+        </div>
+        <div class="float-card float-two"><span class="bubble"><i data-lucide="radio-tower" class="icon"></i></span><span><strong>SIM-aware</strong><small>Uses Android's public APIs</small></span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how"><div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">01 / The workflow</div><h2>One clear hand-off.</h2></div><p>DadPay prepares the request. Android opens the carrier interface. The customer remains in control of the bank's actual authentication and confirmation.</p></div>
-    <div class="grid3">
-      <article class="card"><div class="num">STEP 01</div><h3>Choose the details</h3><p>Select a saved recipient or enter a one-time recipient, choose the bank and enter the amount.</p></article>
-      <article class="card"><div class="num">STEP 02</div><h3>Review before dialing</h3><p>The app shows the recipient, bank and amount. The user must acknowledge the review before continuing.</p></article>
-      <article class="card"><div class="num">STEP 03</div><h3>Verify in the bank prompt</h3><p>Android launches the native USSD interface. Check the name and amount there; cancel if anything is wrong.</p></article>
-    </div>
-  </div></section>
-
-  <section class="section" id="principles"><div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">02 / Non-negotiables</div><h2>Trust is in the boundaries.</h2></div><p>No vague claims. These are implementation constraints, not marketing promises about a bank integration.</p></div>
-    <div class="principles">
-      <div class="principle"><h3>No PIN handling</h3><p>DadPay never asks for, reads, stores or transmits a banking PIN, OTP or password.</p></div>
-      <div class="principle"><h3>No backend</h3><p>Beneficiaries and preferred SIM settings stay in app-private local DataStore.</p></div>
-      <div class="principle"><h3>No fake transaction status</h3><p>Launching a USSD intent is not proof that the bank accepted or completed a transaction.</p></div>
-      <div class="principle"><h3>Honest SIM fallback</h3><p>Explicit SIM mapping is attempted where Android exposes the public API. Otherwise the app does not guess.</p></div>
-    </div>
-  </div></section>
-
-  <section class="section" id="engineering"><div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">03 / Under the hood</div><h2>Small, inspectable pieces.</h2></div><p>Native Android APIs and a deliberately small dependency set. The code is separated by responsibility so each part can be reviewed independently.</p></div>
-    <div class="split">
-      <div class="codebox"><div class="label">TRANSACTION PATH</div><pre>User input
-   ↓
-Amount validation
-   ↓
-Review + acknowledgement
-   ↓
-UssdEngine builds shortcode
-   ↓
-SimRouter checks permission
-   ↓
-Android ACTION_CALL
-   ↓
-Native carrier USSD session</pre></div>
-      <div>
-        <h3>Dual-SIM rules</h3>
-        <p>On Android 11 / API 30+, DadPay checks call-capable phone accounts and compares their subscription IDs. It attaches only an exact match. On Android 8–10, it leaves SIM selection to Android rather than guessing from slot order.</p>
-        <h3>Diagnostics are separate</h3>
-        <p>Internet reachability, HTTPS response time, cellular signal and the user's 737 observation are four different measurements. None is presented as proof of another.</p>
-        <h3>CI is not release signing</h3>
-        <p>Debug CI runs tests and assembles a debug APK without signing secrets. The separate release workflow uses the private keystore, verifies the APK signature and publishes only from a version tag.</p>
+  <section class="section" id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="section-kicker">01 / The workflow</div><h2>Three steps.<br>No mystery.</h2></div>
+        <p>DadPay prepares the request, then hands the session to Android. The bank remains in charge of authentication and final confirmation.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span class="step-number">01</span><div class="step-icon"><i data-lucide="user-round-plus" class="icon icon-lg"></i></div><h3>Choose the details</h3><p>Select a saved recipient or enter one, choose the bank and set the amount.</p></article>
+        <article class="step"><span class="step-number">02</span><div class="step-icon"><i data-lucide="scan-eye" class="icon icon-lg"></i></div><h3>Review everything</h3><p>Check the recipient, bank and amount. DadPay requires acknowledgement before dialing.</p></article>
+        <article class="step"><span class="step-number">03</span><div class="step-icon"><i data-lucide="smartphone" class="icon icon-lg"></i></div><h3>Verify with your bank</h3><p>Android opens the native USSD interface. Confirm the displayed name and amount, or cancel.</p></article>
       </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="section"><div class="wrap">
-    <div class="warning"><strong>Current caution:</strong> the Kuda top-up biller code 416 is still marked unverified. Confirm it with GTBank before relying on that shortcut. Carrier codes and bank menus can change.</div>
-  </div></section>
-
-  <section class="section" id="docs"><div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">04 / Read the source</div><h2>Nothing hidden behind the UI.</h2></div><p>Review the implementation, build process and known limitations before installing or using the app.</p></div>
-    <div class="split">
-      <div class="links">
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/README.md"><span>README<small>Features, permissions, build and limitations</small></span><span>↗</span></a>
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/docs/ARCHITECTURE.md"><span>Architecture walkthrough<small>File-by-file responsibilities and execution paths</small></span><span>↗</span></a>
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/BLUEPRINT.md"><span>Implementation blueprint<small>Original product constraints and milestones</small></span><span>↗</span></a>
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/RELEASE.md"><span>Release and signing<small>Key custody, secrets and release procedure</small></span><span>↗</span></a>
-      </div>
-      <div class="links">
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay/actions"><span>Build history<small>Inspect test and build logs</small></span><span>↗</span></a>
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay/releases"><span>Published releases<small>Signed APKs, when published</small></span><span>↗</span></a>
-        <a class="linkrow" href="https://github.com/michaelkage/DadPay"><span>Source repository<small>Browse every tracked source file</small></span><span>↗</span></a>
+  <section class="section trust" id="trust">
+    <div class="wrap trust-grid">
+      <div class="trust-copy"><div class="section-kicker">02 / Trust is a boundary</div><h2>Helpful by design.<br>Limited on purpose.</h2><p>DadPay is a launcher, not a payment processor. Its most important features are the things it deliberately refuses to do.</p></div>
+      <div class="trust-list">
+        <article class="trust-item"><i data-lucide="lock-keyhole" class="icon icon-lg"></i><strong>No PIN handling</strong><p>Never asks for, reads, stores or transmits banking PINs or OTPs.</p></article>
+        <article class="trust-item"><i data-lucide="cloud-off" class="icon icon-lg"></i><strong>No backend</strong><p>Beneficiaries and SIM preferences stay in app-private local storage.</p></article>
+        <article class="trust-item"><i data-lucide="badge-check" class="icon icon-lg"></i><strong>No fake success</strong><p>Opening USSD is not proof that the bank accepted a transaction.</p></article>
+        <article class="trust-item"><i data-lucide="git-branch" class="icon icon-lg"></i><strong>Honest SIM routing</strong><p>Uses an exact Android mapping when available. Never guesses from slot order.</p></article>
       </div>
     </div>
-  </div></section>
+  </section>
+
+  <section class="section engineering" id="engineering">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">03 / Under the hood</div><h2>Small pieces.<br>Clear responsibilities.</h2></div><p>Native Android APIs and a deliberately modest dependency set. Every hand-off has a defined owner.</p></div>
+      <div class="engineering-grid">
+        <div class="flow-card">
+          <div class="section-kicker">The transaction path</div><h3>From tap to carrier UI.</h3>
+          <div class="flow">
+            <div class="flow-row"><i data-lucide="form-input" class="icon"></i>User enters recipient and amount</div><i data-lucide="arrow-down" class="flow-arrow"></i>
+            <div class="flow-row"><i data-lucide="shield-check" class="icon"></i>Validation and review</div><i data-lucide="arrow-down" class="flow-arrow"></i>
+            <div class="flow-row"><i data-lucide="code-2" class="icon"></i>UssdEngine builds shortcode</div><i data-lucide="arrow-down" class="flow-arrow"></i>
+            <div class="flow-row"><i data-lucide="sim-card" class="icon"></i>SimRouter checks exact mapping</div><i data-lucide="arrow-down" class="flow-arrow"></i>
+            <div class="flow-row"><i data-lucide="phone-call" class="icon"></i>Android launches native USSD</div>
+          </div>
+        </div>
+        <div class="engineering-notes">
+          <article class="note"><span class="note-icon"><i data-lucide="radio-tower" class="icon"></i></span><div><h3>Dual-SIM behaviour</h3><p>API 30+ uses Android's public subscription mapping. API 26–29 falls back to Android's default outgoing SIM rather than guessing.</p></div></article>
+          <article class="note"><span class="note-icon"><i data-lucide="activity" class="icon"></i></span><div><h3>Diagnostics stay independent</h3><p>Internet, HTTPS response time, cellular signal and the user's 737 observation are separate measurements.</p></div></article>
+          <article class="note"><span class="note-icon"><i data-lucide="workflow" class="icon"></i></span><div><h3>CI is not release signing</h3><p>Debug CI has no signing secrets. The separate release workflow verifies signed APKs and publishes only from version tags.</p></div></article>
+        </div>
+      </div>
+      <div class="caution"><i data-lucide="alert-triangle" class="icon"></i><p><strong>One shortcut still needs confirmation:</strong> the Kuda top-up biller code 416 is marked unverified. Confirm it with GTBank before relying on it. Bank and carrier shortcodes can change.</p></div>
+    </div>
+  </section>
+
+  <section class="section docs" id="docs">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">04 / Open by default</div><h2>Read the code.<br>Check the claims.</h2></div><p>Review the implementation, build process and known limitations. The project is designed to be understood, not just installed.</p></div>
+      <div class="doc-grid">
+        <a class="doc-link" href="https://github.com/michaelkage/DadPay/blob/main/README.md"><span class="doc-icon"><i data-lucide="book-text" class="icon"></i></span><span><strong>README</strong><small>Features, permissions and build steps</small></span><i data-lucide="arrow-up-right" class="icon"></i></a>
+        <a class="doc-link" href="https://github.com/michaelkage/DadPay/blob/main/docs/ARCHITECTURE.md"><span class="doc-icon"><i data-lucide="blocks" class="icon"></i></span><span><strong>Architecture</strong><small>File map and execution paths</small></span><i data-lucide="arrow-up-right" class="icon"></i></a>
+        <a class="doc-link" href="https://github.com/michaelkage/DadPay/blob/main/BLUEPRINT.md"><span class="doc-icon"><i data-lucide="map" class="icon"></i></span><span><strong>Blueprint</strong><small>Product constraints and milestones</small></span><i data-lucide="arrow-up-right" class="icon"></i></a>
+        <a class="doc-link" href="https://github.com/michaelkage/DadPay/blob/main/RELEASE.md"><span class="doc-icon"><i data-lucide="key-round" class="icon"></i></span><span><strong>Release & signing</strong><small>Key custody and release procedure</small></span><i data-lucide="arrow-up-right" class="icon"></i></a>
+        <a class="doc-link" href="https://github.com/michaelkage/DadPay/actions"><span class="doc-icon"><i data-lucide="workflow" class="icon"></i></span><span><strong>Build history</strong><small>Inspect CI logs and artifacts</small></span><i data-lucide="arrow-up-right" class="icon"></i></a>
+        <a class="doc-link" href="https://github.com/michaelkage/DadPay/releases"><span class="doc-icon"><i data-lucide="package-check" class="icon"></i></span><span><strong>Releases</strong><small>Published signed APKs, when ready</small></span><i data-lucide="arrow-up-right" class="icon"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap closing-inner"><div><div class="eyebrow">Built in the open</div><h2>Good software should be easy to question.</h2><p>Browse the source, inspect the workflows and see exactly where DadPay stops.</p></div><a class="button button-primary" href="https://github.com/michaelkage/DadPay">Explore DadPay on GitHub <i data-lucide="arrow-up-right" class="icon icon-sm"></i></a></div>
+  </section>
 </main>
-<footer class="wrap footer"><div><strong>DADPAY</strong> · Built for clarity, reviewed in the open.</div><div>Native Android · No bank affiliation implied · <a href="https://github.com/michaelkage/DadPay">GitHub ↗</a></div></footer>
+<footer><div class="wrap footer-inner"><div><span class="footer-brand">dadpay</span> · Banking, without the guesswork.</div><div class="footer-links"><a href="https://github.com/michaelkage/DadPay">GitHub</a><a href="https://github.com/michaelkage/DadPay/actions">Builds</a><a href="https://github.com/michaelkage/DadPay/blob/main/README.md">Docs</a></div><div>Native Android · No bank affiliation implied</div></div></footer>
+<script>
+  if (window.lucide) {
+    window.lucide.createIcons({ attrs: { 'aria-hidden': 'true', focusable: 'false' } });
+  }
+</script>
 </body>
 </html>
