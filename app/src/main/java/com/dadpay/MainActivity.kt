@@ -15,6 +15,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -32,6 +36,7 @@ import com.dadpay.ui.screens.BeneficiaryScreen
 import com.dadpay.ui.screens.HomeScreen
 import com.dadpay.ui.screens.NewRecipientScreen
 import com.dadpay.ui.screens.SetupScreen
+import com.dadpay.ui.theme.DadPayOffWhite
 import com.dadpay.ui.theme.DadPayTheme
 import kotlinx.coroutines.launch
 
@@ -99,7 +104,14 @@ private fun DadPayApp() {
         }
     }
 
-    NavHost(navController = navController, startDestination = "home") {
+    NavHost(
+        navController = navController,
+        startDestination = "home",
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DadPayOffWhite)
+            .safeDrawingPadding()
+    ) {
         composable("home") {
             HomeScreen(
                 onSetup = { navController.navigate("setup") },
