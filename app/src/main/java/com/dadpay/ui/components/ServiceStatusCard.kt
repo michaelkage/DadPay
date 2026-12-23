@@ -44,6 +44,7 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun ServiceStatusCard(
+    preferredSimId: Int?,
     onCheckGtBank: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -113,12 +114,13 @@ fun ServiceStatusCard(
         }
     }
 
-    DisposableEffect(telephonyManager, hasPhonePermission) {
+    DisposableEffect(telephonyManager, hasPhonePermission, preferredSimId) {
         signalLevel = -1
         if (!hasPhonePermission) {
             onDispose { }
         } else {
-            val dataSubscriptionId = SubscriptionManager.getDefaultDataSubscriptionId()
+            val dataSubscriptionId = preferredSimId
+                ?: SubscriptionManager.getDefaultDataSubscriptionId()
             val signalManager = try {
                 if (dataSubscriptionId != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
                     telephonyManager.createForSubscriptionId(dataSubscriptionId)
@@ -199,7 +201,10 @@ fun ServiceStatusCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Mobile signal (data SIM)", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        if (preferredSimId != null) "Mobile signal (GTBank SIM)" else "Mobile signal (data SIM)",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
                     Text(signalText, fontSize = 17.sp)
                 }
                 if (signalLevel in 0..1) {

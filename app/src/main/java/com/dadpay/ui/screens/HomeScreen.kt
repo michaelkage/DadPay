@@ -34,6 +34,7 @@ fun HomeScreen(
     onSendMoney: () -> Unit,
     onTopUpKuda: () -> Unit,
     sims: List<SimInfo>,
+    preferredSimId: Int?,
     onDial: (String) -> Unit,
     onDialOnSim: (String, Int) -> Unit
 ) {
@@ -64,6 +65,7 @@ fun HomeScreen(
         }
 
         ServiceStatusCard(
+            preferredSimId = preferredSimId,
             onCheckGtBank = { onDial("*737#") }
         )
 

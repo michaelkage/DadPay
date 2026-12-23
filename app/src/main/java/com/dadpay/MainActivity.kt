@@ -120,6 +120,7 @@ private fun DadPayApp() {
                     navController.navigate(amountRoute(TransactionMode.KUDA_TOPUP))
                 },
                 sims = sims,
+                preferredSimId = preferredSimId,
                 onDial = { code -> dial(code) },
                 onDialOnSim = { code, subscriptionId -> dial(code, subscriptionId) }
             )
