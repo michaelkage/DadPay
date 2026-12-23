@@ -79,10 +79,10 @@ private fun DadPayApp() {
     fun dial(code: String, targetSubscriptionId: Int? = preferredSimId) {
         when (val result = SimRouter.dialUssd(context, code, targetSubscriptionId)) {
             is SimRouter.DialResult.Started -> {
-                if (preferredSimId != null && !result.preferredSimApplied) {
+                if (targetSubscriptionId != null && !result.preferredSimApplied) {
                     Toast.makeText(
                         context,
-                        "Saved SIM could not be selected. Android will use its default SIM.",
+                        "Requested SIM could not be selected. Android will use its default SIM.",
                         Toast.LENGTH_LONG
                     ).show()
                 }
