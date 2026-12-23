@@ -15,6 +15,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,60 +37,74 @@ fun BeneficiaryScreen(
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         BackHeader(title = "Send Money", onBack = onBack)
+        Text(
+            "Choose who to send money to. You will review the details before DadPay opens your bank menu.",
+            fontSize = 18.sp,
+            color = DadPayCharcoal
+        )
         BigActionButton(
-            text = "+ NEW PERSON / ACCOUNT",
+            text = "+ ADD PERSON OR ACCOUNT",
             onClick = onNewRecipient,
-            height = 80
+            height = 76
         )
 
         if (beneficiaries.isEmpty()) {
-            Text(
-                text = "No saved people yet. Add a person or account to continue.",
-                fontSize = 21.sp,
-                color = DadPayCharcoal,
-                modifier = Modifier.padding(top = 12.dp)
-            )
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("No saved people yet", fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    "Add a recipient above, or enter an account for a one-time transfer. DadPay does not verify account names.",
+                    fontSize = 19.sp,
+                    color = DadPayCharcoal
+                )
+            }
         } else {
+            Text(
+                "SAVED PEOPLE · ${beneficiaries.size}",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = DadPayCharcoal
+            )
             LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) {
                 items(beneficiaries, key = { it.id }) { beneficiary ->
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 84.dp)
+                            .heightIn(min = 88.dp)
+                            .semantics { role = Role.Button }
                             .clickable { onSelect(beneficiary) },
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = DadPayWhite),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                     ) {
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(
                                 horizontal = 18.dp,
-                                vertical = 16.dp
+                                vertical = 15.dp
                             ),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            verticalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
                             Text(
                                 text = beneficiary.name,
-                                fontSize = 24.sp,
+                                fontSize = 23.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = DadPayCharcoal
                             )
-                            val bankLabel = if (beneficiary.bankType == BankType.GTBANK) {
-                                "GTBank"
-                            } else {
-                                "Other Bank"
-                            }
+                            val bankLabel = if (beneficiary.bankType == BankType.GTBANK) "GTBank" else "Other bank"
                             Text(
-                                text = bankLabel + "  •  " + formatAccountNumber(beneficiary.accountNumber),
+                                text = "$bankLabel  ·  ${formatAccountNumber(beneficiary.accountNumber)}",
                                 fontSize = 18.sp,
                                 color = DadPayCharcoal
                             )
+                            Text("TAP TO CONTINUE", fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -99,6 +116,5 @@ fun BeneficiaryScreen(
 private fun formatAccountNumber(accountNumber: String): String {
     if (accountNumber.length != 10) return accountNumber
     return accountNumber.substring(0, 4) + " " +
-        accountNumber.substring(4, 7) + " " +
-        accountNumber.substring(7, 10)
+        accountNumber.substring(4, 7) + " " + accountNumber.substring(7, 10)
 }

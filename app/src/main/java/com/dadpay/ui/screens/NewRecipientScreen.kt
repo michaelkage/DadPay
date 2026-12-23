@@ -45,45 +45,33 @@ fun NewRecipientScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
-        BackHeader(title = "New Person", onBack = onBack)
+        BackHeader(title = "New recipient", onBack = onBack)
         Text(
-            text = "ACCOUNT NUMBER",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
+            "Enter the account details. You can save a name for next time, or leave it blank for a one-time transfer.",
+            fontSize = 19.sp,
             color = DadPayCharcoal
         )
+        Text("ACCOUNT NUMBER", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
         OutlinedTextField(
             value = accountNumber,
-            onValueChange = { value ->
-                accountNumber = value.filter(Char::isDigit).take(10)
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 76.dp)
+            onValueChange = { accountNumber = it.filter(Char::isDigit).take(10) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)
                 .semantics { contentDescription = "Recipient's 10 digit bank account number" },
-            textStyle = androidx.compose.ui.text.TextStyle(
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold
-            ),
+            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold),
             singleLine = true,
-            placeholder = { Text("10-digit account number", fontSize = 20.sp) },
+            label = { Text("10-digit account number", fontSize = 18.sp) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         Text(
-            text = accountNumber.length.toString() + " / 10 digits",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
+            "${accountNumber.length} / 10 digits",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold,
             color = if (accountNumber.length == 10) DadPaySuccess else DadPayCharcoal
         )
 
-        Text(
-            text = "SELECT BANK",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = DadPayCharcoal
-        )
+        Text("BANK", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -92,35 +80,30 @@ fun NewRecipientScreen(
                 text = "GTBANK",
                 onClick = { bankType = BankType.GTBANK },
                 modifier = Modifier.weight(1f),
-                height = 80,
+                height = 76,
                 selected = bankType == BankType.GTBANK
             )
             BigOutlinedButton(
                 text = "OTHER BANK",
                 onClick = { bankType = BankType.OTHER_BANK },
                 modifier = Modifier.weight(1f),
-                height = 80,
+                height = 76,
                 selected = bankType == BankType.OTHER_BANK
             )
         }
 
-        Text(
-            text = "SAVE NAME (OPTIONAL)",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = DadPayCharcoal
-        )
+        Text("SAVE NAME (OPTIONAL)", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = DadPayCharcoal)
         OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(40) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 22.sp),
             singleLine = true,
-            placeholder = { Text("e.g. My Son", fontSize = 20.sp) }
+            label = { Text("Name for your saved list", fontSize = 18.sp) },
+            placeholder = { Text("e.g. My son", fontSize = 19.sp) }
         )
-
         BigActionButton(
-            text = "CONTINUE",
+            text = "REVIEW TRANSFER",
             onClick = { onContinue(accountNumber, bankType, name.trim()) },
             height = 80,
             enabled = accountNumber.length == 10

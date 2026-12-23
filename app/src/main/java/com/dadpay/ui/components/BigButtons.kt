@@ -21,9 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dadpay.ui.theme.DadPayBorder
 import com.dadpay.ui.theme.DadPayCharcoal
-import com.dadpay.ui.theme.DadPayEmerald
 import com.dadpay.ui.theme.DadPayOrange
-import com.dadpay.ui.theme.DadPayPurple
 import com.dadpay.ui.theme.DadPayWhite
 
 @Composable
@@ -39,24 +37,19 @@ fun BigActionButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.fillMaxWidth().heightIn(min = height.dp),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = color,
             contentColor = DadPayWhite,
-            disabledContainerColor = Color(0xFFBDBDBD),
-            disabledContentColor = Color(0xFF444444)
+            disabledContainerColor = Color(0xFFE0E2DF),
+            disabledContentColor = Color(0xFF454B46)
         ),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             horizontal = 20.dp,
             vertical = 18.dp
         )
     ) {
-        Text(
-            text = text,
-            fontSize = 25.sp,
-            lineHeight = 31.sp,
-            fontWeight = FontWeight.Bold
-        )
+        Text(text = text, fontSize = 23.sp, lineHeight = 29.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -71,23 +64,18 @@ fun BigOutlinedButton(
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = height.dp),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         border = BorderStroke(
-            width = if (selected) 3.dp else 2.dp,
+            width = if (selected) 3.dp else 1.dp,
             color = if (selected) DadPayOrange else DadPayBorder
         ),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (selected) Color(0xFFFFF0E8) else DadPayWhite,
             contentColor = DadPayCharcoal
         ),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(14.dp)
     ) {
-        Text(
-            text = text,
-            fontSize = 23.sp,
-            lineHeight = 28.sp,
-            fontWeight = FontWeight.Bold
-        )
+        Text(text = text, fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -101,51 +89,50 @@ fun DashboardActionCard(
     height: Int = 88,
     outlined: Boolean = false
 ) {
+    val content: @Composable () -> Unit = {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(title, fontSize = 23.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+            Text(
+                subtitle,
+                fontSize = 17.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Normal
+            )
+        }
+    }
+
     if (outlined) {
         OutlinedButton(
             onClick = onClick,
             modifier = modifier.fillMaxWidth().heightIn(min = height.dp),
-            shape = RoundedCornerShape(18.dp),
-            border = BorderStroke(2.dp, DadPayBorder),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, DadPayBorder),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = DadPayWhite,
                 contentColor = DadPayCharcoal
             ),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                horizontal = 22.dp,
+                horizontal = 20.dp,
                 vertical = 14.dp
             )
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(title, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text(subtitle, fontSize = 18.sp, lineHeight = 23.sp)
-            }
-        }
+        ) { content() }
     } else {
         Button(
             onClick = onClick,
             modifier = modifier.fillMaxWidth().heightIn(min = height.dp),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = color,
                 contentColor = DadPayWhite
             ),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                horizontal = 22.dp,
+                horizontal = 20.dp,
                 vertical = 14.dp
             )
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(title, fontSize = 25.sp, fontWeight = FontWeight.Bold)
-                Text(subtitle, fontSize = 18.sp, lineHeight = 23.sp)
-            }
-        }
+        ) { content() }
     }
 }
 
@@ -160,15 +147,16 @@ fun BackHeader(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         BigOutlinedButton(
-            text = "← BACK",
+            text = "BACK",
             onClick = onBack,
-            modifier = Modifier.weight(1f),
-            height = 76
+            modifier = Modifier.weight(0.85f),
+            height = 64
         )
         Text(
             text = title,
-            modifier = Modifier.weight(1.4f),
-            fontSize = 24.sp,
+            modifier = Modifier.weight(1.5f),
+            fontSize = 25.sp,
+            lineHeight = 30.sp,
             fontWeight = FontWeight.Bold,
             color = DadPayCharcoal
         )

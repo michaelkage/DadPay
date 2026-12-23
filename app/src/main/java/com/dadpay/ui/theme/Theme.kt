@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 private val DadPayColorScheme = lightColorScheme(
     primary = DadPayOrange,
     onPrimary = DadPayWhite,
-    secondary = DadPayPurple,
+    secondary = DadPayEmerald,
     onSecondary = DadPayWhite,
     tertiary = DadPayEmerald,
     onTertiary = DadPayWhite,
@@ -15,7 +15,11 @@ private val DadPayColorScheme = lightColorScheme(
     onBackground = DadPayCharcoal,
     surface = DadPayWhite,
     onSurface = DadPayCharcoal,
-    outline = DadPayBorder
+    surfaceVariant = DadPaySurfaceTint,
+    onSurfaceVariant = DadPayCharcoal,
+    outline = DadPayBorder,
+    error = DadPayWarning,
+    onError = DadPayWhite
 )
 
 @Composable
