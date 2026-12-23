@@ -78,19 +78,15 @@ object SimRouter {
     ): PhoneAccountHandle? {
         if (!hasPhoneStatePermission(context)) return null
 
+        // The public subscription-to-phone-account mapping API was added in API 30.
+        // On older Android versions, do not guess from account IDs or SIM slot order.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+
         return try {
             val telecom = context.getSystemService(
                 Context.TELECOM_SERVICE
             ) as TelecomManager
             val accounts = telecom.callCapablePhoneAccounts
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-                // Before API 30, the public API cannot reliably map an arbitrary
-                // PhoneAccountHandle to a subscription ID. Do not guess from slot order.
-                return accounts.firstOrNull {
-                    it.id.toIntOrNull() == subscriptionId
-                }
-            }
-
             val telephony = context.getSystemService(
                 Context.TELEPHONY_SERVICE
             ) as TelephonyManager

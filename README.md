@@ -37,7 +37,7 @@ Open the repository in Android Studio with JDK 17 and Android SDK 35 installed. 
 
 ## Important limitations
 
-- A saved SIM is selected only when DadPay can map the subscription ID to a call-capable PhoneAccountHandle. Android's public mapping API is available from API 30. On API 26–29, DadPay only accepts an exact numeric account-ID match; otherwise Android's default outgoing SIM is used.
+- A saved SIM is selected only when DadPay can map the subscription ID to a call-capable PhoneAccountHandle. Android's public mapping API is available from API 30. On API 26–29, DadPay does not guess the mapping and Android's default outgoing SIM is used.
 - A successful call-intent launch means Android accepted the call intent. It does not prove that the carrier or bank accepted the shortcode.
 - The supplied Kuda biller code 416 has not been independently verified against GTBank. The code remains isolated in UssdEngine; verify it with GTBank before relying on it for a real transaction.
 - USSD availability, carrier prompts, bank limits and transaction fees are controlled by the network and bank, not DadPay.

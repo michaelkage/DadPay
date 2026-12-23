@@ -30,14 +30,14 @@ DadPay is a native, offline-first Android USSD dialer for a parent who needs lar
 12. **Recipient management** — support saved beneficiaries and unsaved one-time recipients.
 13. **Amount entry** — format Naira amounts with grouping and provide four quick-amount actions.
 14. **Setup and handover** — configure permissions and preferred SIM, and add/remove saved beneficiaries.
-15. **Navigation integration** — wire the five screens with compact typed transaction routes.
+15. **Navigation integration** — wire the five screens with compact transaction routes.
 16. **Build verification automation** — run Gradle unit tests and assemble a debug APK on GitHub Actions.
 
 ## Banking and platform limitations
 
 - GTBank shortcodes are centralized in UssdEngine. Carrier menus, fees, limits and acceptance are controlled by GTBank and the mobile operator.
 - The Kuda biller code 416 is retained because it is in the supplied requirements, but is explicitly unverified. Confirm it with GTBank before real use.
-- The public PhoneAccountHandle-to-subscription mapping API is available from Android API 30. On API 26–29, DadPay only accepts an exact numeric account-ID match and otherwise falls back to Android's default outgoing SIM.
+- The public PhoneAccountHandle-to-subscription mapping API is available from Android API 30. On API 26–29, DadPay does not guess a mapping and falls back to Android's default outgoing SIM.
 - An ACTION_CALL launch result confirms only that Android accepted the intent, not that a transaction succeeded.
 
 ## Security boundary
