@@ -78,9 +78,14 @@ object SimRouter {
     ): PhoneAccountHandle? {
         if (!hasPhoneStatePermission(context)) return null
 
-        // The public subscription-to-phone-account mapping API was added in API 30.
-        // On older Android versions, do not guess from account IDs or SIM slot order.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        // Only attempt the public mapping when the OS, permission and requested ID
+        // make it possible. The actual matching account may still be absent.
+        if (!SimRoutingPolicy.shouldAttemptExplicitMapping(
+                sdkInt = Build.VERSION.SDK_INT,
+                hasPhoneStatePermission = true,
+                requestedSubscriptionId = subscriptionId
+            )
+        ) return null
 
         return try {
             val telecom = context.getSystemService(
