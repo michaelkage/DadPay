@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,9 +57,10 @@ fun BeneficiaryScreen(
             ) {
                 items(beneficiaries, key = { it.id }) { beneficiary ->
                     Card(
-                        modifier = Modifier.fillMaxWidth().clickable {
-                            onSelect(beneficiary)
-                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 84.dp)
+                            .clickable { onSelect(beneficiary) },
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = DadPayWhite),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
