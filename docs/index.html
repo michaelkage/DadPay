@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="DadPay — a transparent, offline-first Android USSD launcher with accessible controls and explicit SIM routing.">
+  <title>DadPay — Banking, made deliberate.</title>
+  <style>
+    :root{--paper:#f5f1e8;--ink:#171914;--muted:#62645d;--orange:#e65b18;--orange-dark:#a83a0b;--green:#176b43;--line:#d9d2c5;--white:#fffdf8;--shadow:0 22px 60px rgba(30,26,18,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em;font-size:1.25rem}.mark{width:38px;height:38px;border-radius:12px;background:var(--orange);color:white;display:grid;place-items:center;font-size:1.35rem;font-weight:900;box-shadow:4px 4px 0 var(--ink)}nav{display:flex;gap:25px;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--orange-dark)}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;padding:86px 0 76px}.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dark);font-weight:850}.hero h1{font-size:clamp(3.5rem,8vw,6.8rem);line-height:.91;letter-spacing:-.085em;margin:18px 0 24px;max-width:700px}.hero h1 span{color:var(--orange)}.lead{font-size:1.2rem;max-width:570px;color:#454740}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:8px;font-weight:800;border:1px solid var(--ink);transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}.primary{background:var(--orange);border-color:var(--orange);color:white}.secondary{background:transparent}.stamp{font-size:.82rem;color:var(--muted);margin-top:18px}.device{background:var(--ink);border-radius:34px;padding:14px;box-shadow:var(--shadow);max-width:390px;margin-left:auto;transform:rotate(2deg)}.screen{background:#fbfaf5;border-radius:24px;padding:22px 18px;min-height:490px}.screen-head{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:1.1rem}.live{font-size:.65rem;letter-spacing:.1em;color:var(--green);font-weight:900}.balance{margin:25px 0 18px;padding:20px;border-radius:16px;background:#f0e9dc;border:1px solid #ded4c4}.balance small{color:var(--muted);font-weight:700}.balance strong{display:block;font-size:2.25rem;letter-spacing:-.06em;margin-top:4px}.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:16px 12px;border-radius:13px;background:white;border:1px solid #dcd7cc;font-weight:800;min-height:90px}.tile b{display:block;font-size:1.35rem;color:var(--orange);margin-bottom:5px}.diag{margin-top:14px;padding:15px;border-radius:13px;background:#e8f0e9;color:#174b32;font-size:.83rem;font-weight:750}.diag span{display:block;color:#506456;font-weight:500}.section{padding:72px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.section h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.065em;line-height:1;margin:10px 0}.section-head p{max-width:470px;color:var(--muted);margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px}.num{font-size:.78rem;color:var(--orange-dark);font-weight:900;letter-spacing:.12em}.card h3{font-size:1.25rem;letter-spacing:-.035em;margin:12px 0 8px}.card p{color:var(--muted);margin:0}.principles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.principle{padding:23px 24px;border-left:4px solid var(--green);background:#e9eee6;border-radius:0 12px 12px 0}.principle h3{margin:0 0 6px;font-size:1.1rem}.principle p{margin:0;color:#4e5d50}.codebox{background:#1c201c;color:#f5f1e8;border-radius:16px;padding:26px;overflow:auto}.codebox .label{color:#ff9a62;font-size:.72rem;letter-spacing:.13em;font-weight:900}.codebox pre{font: .9rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;margin:14px 0 0;color:#e8e7df}.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.split p{color:var(--muted)}.links{display:grid;gap:10px}.linkrow{display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--white);border:1px solid var(--line);padding:16px 18px;border-radius:10px;font-weight:750}.linkrow:hover{border-color:var(--orange);color:var(--orange-dark)}.linkrow small{display:block;color:var(--muted);font-weight:500}.warning{background:#fff0df;border:1px solid #e9c49d;border-radius:12px;padding:18px 20px;color:#6b3414}.footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:var(--ink)}@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:58px 0}.device{margin:0 auto;transform:none;width:min(100%,390px)}.grid3{grid-template-columns:1fr}.principles,.split{grid-template-columns:1fr}.section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:15px}.hero h1{font-size:clamp(3.3rem,16vw,5.2rem)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="DadPay home"><span class="mark">D</span> DADPAY</a>
+  <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#principles">Principles</a><a href="#engineering">Engineering</a><a href="#docs">Documentation</a></nav>
+  <a class="btn secondary" href="https://github.com/michaelkage/DadPay">View source ↗</a>
+</header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">Native Android · Offline-first · Built for clarity</div>
+      <h1>Banking,<br><span>made</span><br>deliberate.</h1>
+      <p class="lead">A straightforward USSD launcher for everyday banking actions. Big controls, clear review steps and honest SIM-routing behaviour — with the source code open for inspection.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/michaelkage/DadPay/actions">View build history ↗</a><a class="btn secondary" href="https://github.com/michaelkage/DadPay/blob/main/docs/ARCHITECTURE.md">Read the architecture ↗</a></div>
+      <p class="stamp">Kotlin · Jetpack Compose · Android API 26+ · No DadPay backend</p>
+    </div>
+    <div class="device" aria-label="Illustrative DadPay interface preview">
+      <div class="screen">
+        <div class="screen-head"><span>DadPay</span><span class="live">● READY</span></div>
+        <div class="balance"><small>YOUR BANKING SHORTCUTS</small><strong>Simple. Clear.</strong><small>Review every action before dialing.</small></div>
+        <div class="tile-grid">
+          <div class="tile"><b>↗</b>Send money</div>
+          <div class="tile"><b>▤</b>Buy data</div>
+          <div class="tile"><b>＋</b>Kuda top-up</div>
+          <div class="tile"><b>◎</b>Check balance</div>
+        </div>
+        <div class="diag">● SERVICE CHECKS <span>Internet · SIM signal · 737 response report</span></div>
+        <p style="font-size:.72rem;color:#62645d;margin:15px 2px 0">Illustrative layout — not a screenshot of a running build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">01 / The workflow</div><h2>One clear hand-off.</h2></div><p>DadPay prepares the request. Android opens the carrier interface. The customer remains in control of the bank's actual authentication and confirmation.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="num">STEP 01</div><h3>Choose the details</h3><p>Select a saved recipient or enter a one-time recipient, choose the bank and enter the amount.</p></article>
+      <article class="card"><div class="num">STEP 02</div><h3>Review before dialing</h3><p>The app shows the recipient, bank and amount. The user must acknowledge the review before continuing.</p></article>
+      <article class="card"><div class="num">STEP 03</div><h3>Verify in the bank prompt</h3><p>Android launches the native USSD interface. Check the name and amount there; cancel if anything is wrong.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="principles"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">02 / Non-negotiables</div><h2>Trust is in the boundaries.</h2></div><p>No vague claims. These are implementation constraints, not marketing promises about a bank integration.</p></div>
+    <div class="principles">
+      <div class="principle"><h3>No PIN handling</h3><p>DadPay never asks for, reads, stores or transmits a banking PIN, OTP or password.</p></div>
+      <div class="principle"><h3>No backend</h3><p>Beneficiaries and preferred SIM settings stay in app-private local DataStore.</p></div>
+      <div class="principle"><h3>No fake transaction status</h3><p>Launching a USSD intent is not proof that the bank accepted or completed a transaction.</p></div>
+      <div class="principle"><h3>Honest SIM fallback</h3><p>Explicit SIM mapping is attempted where Android exposes the public API. Otherwise the app does not guess.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section" id="engineering"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">03 / Under the hood</div><h2>Small, inspectable pieces.</h2></div><p>Native Android APIs and a deliberately small dependency set. The code is separated by responsibility so each part can be reviewed independently.</p></div>
+    <div class="split">
+      <div class="codebox"><div class="label">TRANSACTION PATH</div><pre>User input
+   ↓
+Amount validation
+   ↓
+Review + acknowledgement
+   ↓
+UssdEngine builds shortcode
+   ↓
+SimRouter checks permission
+   ↓
+Android ACTION_CALL
+   ↓
+Native carrier USSD session</pre></div>
+      <div>
+        <h3>Dual-SIM rules</h3>
+        <p>On Android 11 / API 30+, DadPay checks call-capable phone accounts and compares their subscription IDs. It attaches only an exact match. On Android 8–10, it leaves SIM selection to Android rather than guessing from slot order.</p>
+        <h3>Diagnostics are separate</h3>
+        <p>Internet reachability, HTTPS response time, cellular signal and the user's 737 observation are four different measurements. None is presented as proof of another.</p>
+        <h3>CI is not release signing</h3>
+        <p>Debug CI runs tests and assembles a debug APK without signing secrets. The separate release workflow uses the private keystore, verifies the APK signature and publishes only from a version tag.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="warning"><strong>Current caution:</strong> the Kuda top-up biller code 416 is still marked unverified. Confirm it with GTBank before relying on that shortcut. Carrier codes and bank menus can change.</div>
+  </div></section>
+
+  <section class="section" id="docs"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">04 / Read the source</div><h2>Nothing hidden behind the UI.</h2></div><p>Review the implementation, build process and known limitations before installing or using the app.</p></div>
+    <div class="split">
+      <div class="links">
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/README.md"><span>README<small>Features, permissions, build and limitations</small></span><span>↗</span></a>
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/docs/ARCHITECTURE.md"><span>Architecture walkthrough<small>File-by-file responsibilities and execution paths</small></span><span>↗</span></a>
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/BLUEPRINT.md"><span>Implementation blueprint<small>Original product constraints and milestones</small></span><span>↗</span></a>
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay/blob/main/RELEASE.md"><span>Release and signing<small>Key custody, secrets and release procedure</small></span><span>↗</span></a>
+      </div>
+      <div class="links">
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay/actions"><span>Build history<small>Inspect test and build logs</small></span><span>↗</span></a>
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay/releases"><span>Published releases<small>Signed APKs, when published</small></span><span>↗</span></a>
+        <a class="linkrow" href="https://github.com/michaelkage/DadPay"><span>Source repository<small>Browse every tracked source file</small></span><span>↗</span></a>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer class="wrap footer"><div><strong>DADPAY</strong> · Built for clarity, reviewed in the open.</div><div>Native Android · No bank affiliation implied · <a href="https://github.com/michaelkage/DadPay">GitHub ↗</a></div></footer>
+</body>
+</html>

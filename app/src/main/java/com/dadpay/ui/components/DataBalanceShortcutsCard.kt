@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -38,7 +39,7 @@ fun DataBalanceShortcutsCard(
             if (supportedSims.isEmpty()) {
                 Text(
                     text = "No MTN or Glo SIM detected. Check that the SIM is active and allow SIM access in Setup.",
-                    fontSize = 18.sp
+                    fontSize = 20.sp
                 )
             } else {
                 supportedSims.forEach { (sim, code) ->
@@ -47,20 +48,21 @@ fun DataBalanceShortcutsCard(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(sim.displayName, fontSize = 19.sp)
-                            Text("Code: $code", fontSize = 16.sp)
+                            Text(sim.displayName, fontSize = 20.sp)
+                            Text("Code: $code", fontSize = 20.sp)
                         }
                         Button(
-                            onClick = { onDialOnSim(code, sim.subscriptionId) }
+                            onClick = { onDialOnSim(code, sim.subscriptionId) },
+                            modifier = Modifier.heightIn(min = 76.dp)
                         ) {
-                            Text("CHECK")
+                            Text("CHECK", fontSize = 20.sp)
                         }
                     }
                 }
             }
             Text(
                 text = "Your carrier returns the balance. DadPay does not estimate or store it.",
-                fontSize = 15.sp
+                fontSize = 20.sp
             )
         }
     }

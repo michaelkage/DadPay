@@ -6,9 +6,11 @@ import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.telephony.PhoneStateListener
 import android.telephony.SignalStrength
 import android.telephony.SubscriptionManager
+import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,6 +68,7 @@ fun ServiceStatusCard(
     var probeResult by remember { mutableStateOf<ConnectivityProbe.Result?>(null) }
     var probing by remember { mutableStateOf(false) }
     var signalLevel by remember { mutableStateOf(-1) }
+    var signalUnavailable by remember { mutableStateOf(false) }
     var bankResult by rememberSaveable { mutableStateOf("NOT_TESTED") }
 
     fun refresh(network: Network? = connectivityManager.activeNetwork) {
@@ -116,7 +119,10 @@ fun ServiceStatusCard(
 
     DisposableEffect(telephonyManager, hasPhonePermission, preferredSimId) {
         signalLevel = -1
+        signalUnavailable = false
+
         if (!hasPhonePermission) {
+            signalUnavailable = true
             onDispose { }
         } else {
             val dataSubscriptionId = preferredSimId
@@ -130,24 +136,67 @@ fun ServiceStatusCard(
             } catch (_: Exception) {
                 telephonyManager
             }
-            val listener = object : PhoneStateListener() {
-                override fun onSignalStrengthsChanged(signalStrength: SignalStrength) {
-                    signalLevel = signalStrength.level
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                // Android 12+ replacement for the deprecated PhoneStateListener API.
+                val callback = object : TelephonyCallback(),
+                    TelephonyCallback.SignalStrengthsListener {
+                    override fun onSignalStrengthsChanged(signalStrength: SignalStrength) {
+                        signalLevel = signalStrength.level
+                        signalUnavailable = false
+                    }
                 }
-            }
-            try {
-                signalManager.listen(
-                    listener,
-                    PhoneStateListener.LISTEN_SIGNAL_STRENGTHS
-                )
-            } catch (_: SecurityException) {
-                signalLevel = -1
-            }
-            onDispose {
+
                 try {
-                    signalManager.listen(listener, PhoneStateListener.LISTEN_NONE)
+                    // Seed the UI immediately when the framework already has a reading.
+                    signalManager.signalStrength?.let {
+                        signalLevel = it.level
+                    }
+                    signalManager.registerTelephonyCallback(context.mainExecutor, callback)
                 } catch (_: SecurityException) {
-                    // Permission may have been revoked while DadPay was open.
+                    signalUnavailable = true
+                } catch (_: IllegalStateException) {
+                    signalUnavailable = true
+                }
+
+                onDispose {
+                    try {
+                        signalManager.unregisterTelephonyCallback(callback)
+                    } catch (_: RuntimeException) {
+                        // The service can disappear during SIM removal or permission changes.
+                    }
+                }
+            } else {
+                // API 26–30 compatibility path. PhoneStateListener is deprecated on API 31+.
+                val listener = object : PhoneStateListener() {
+                    override fun onSignalStrengthsChanged(signalStrength: SignalStrength) {
+                        signalLevel = signalStrength.level
+                        signalUnavailable = false
+                    }
+                }
+
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        signalManager.signalStrength?.let {
+                            signalLevel = it.level
+                        }
+                    }
+                    signalManager.listen(
+                        listener,
+                        PhoneStateListener.LISTEN_SIGNAL_STRENGTHS
+                    )
+                } catch (_: SecurityException) {
+                    signalUnavailable = true
+                } catch (_: RuntimeException) {
+                    signalUnavailable = true
+                }
+
+                onDispose {
+                    try {
+                        signalManager.listen(listener, PhoneStateListener.LISTEN_NONE)
+                    } catch (_: RuntimeException) {
+                        // Permission may have been revoked or the SIM removed while open.
+                    }
                 }
             }
         }
@@ -155,7 +204,8 @@ fun ServiceStatusCard(
 
     val signalText = when {
         !hasPhonePermission -> "Allow SIM permission in Setup"
-        signalLevel < 0 -> "Checking mobile signal…"
+        signalUnavailable -> "Signal reading unavailable"
+        signalLevel < 0 -> "Waiting for signal reading…"
         signalLevel <= 1 -> "Weak mobile signal"
         signalLevel == 2 -> "Fair mobile signal"
         else -> "Good mobile signal"
@@ -169,7 +219,7 @@ fun ServiceStatusCard(
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text("SERVICE DIAGNOSTICS", style = MaterialTheme.typography.titleMedium)
 
@@ -178,9 +228,9 @@ fun ServiceStatusCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Internet connection", style = MaterialTheme.typography.bodyLarge)
-                    Text(networkLabel, style = MaterialTheme.typography.bodySmall)
+                    Text(networkLabel, fontSize = 20.sp)
                 }
                 Text(
                     text = if (internetAvailable) "CONNECTED" else "NO INTERNET",
@@ -191,7 +241,7 @@ fun ServiceStatusCard(
             if (!internetAvailable) {
                 Text(
                     "No internet. Connect to Wi-Fi or mobile data, then test again.",
-                    fontSize = 17.sp
+                    fontSize = 20.sp
                 )
             }
 
@@ -200,12 +250,12 @@ fun ServiceStatusCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         if (preferredSimId != null) "Mobile signal (GTBank SIM)" else "Mobile signal (data SIM)",
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    Text(signalText, fontSize = 17.sp)
+                    Text(signalText, fontSize = 20.sp)
                 }
                 if (signalLevel in 0..1) {
                     Text(
@@ -227,60 +277,60 @@ fun ServiceStatusCard(
                     }
                 },
                 enabled = internetAvailable && !probing,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)
             ) {
                 Text(if (probing) "TESTING INTERNET…" else "TEST INTERNET RESPONSE")
             }
             when (val result = probeResult) {
                 is ConnectivityProbe.Result.Success -> Text(
                     "Internet response: ${result.latencyMs} ms",
-                    fontSize = 18.sp,
+                    fontSize = 20.sp,
                     color = DadPaySuccess
                 )
                 ConnectivityProbe.Result.Failed -> Text(
                     "Internet probe failed. The network may be unstable or blocking the test.",
-                    fontSize = 17.sp,
+                    fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.error
                 )
                 null -> Text(
                     "The test measures HTTPS response time, not your full download speed.",
-                    fontSize = 15.sp
+                    fontSize = 20.sp
                 )
             }
 
-            Text("GTBANK 737", style = MaterialTheme.typography.bodyLarge)
+            Text("GTBANK 737", style = MaterialTheme.typography.titleMedium)
             Text(
                 "Open the 737 menu below. DadPay cannot see the bank's USSD session, so report what appears after you return here.",
-                fontSize = 16.sp
+                fontSize = 20.sp
             )
             Button(
                 onClick = {
                     bankResult = "NOT_TESTED"
                     onCheckGtBank()
                 },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)
             ) {
                 Text("OPEN GTBANK 737")
             }
             OutlinedButton(
                 onClick = { bankResult = "SUCCESS" },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)
             ) {
                 Text("MENU APPEARED")
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedButton(
                     onClick = { bankResult = "FAILED" },
-                    modifier = Modifier.weight(1f).heightIn(min = 64.dp)
+                    modifier = Modifier.weight(1f).heightIn(min = 76.dp)
                 ) {
                     Text("ERROR")
                 }
                 OutlinedButton(
                     onClick = { bankResult = "NO_RESPONSE" },
-                    modifier = Modifier.weight(1f).heightIn(min = 64.dp)
+                    modifier = Modifier.weight(1f).heightIn(min = 76.dp)
                 ) {
                     Text("NO RESPONSE")
                 }
@@ -288,27 +338,27 @@ fun ServiceStatusCard(
             when (bankResult) {
                 "SUCCESS" -> Text(
                     "Bank response received. The 737 menu replied; this does not mean a transaction was completed.",
-                    fontSize = 18.sp,
+                    fontSize = 20.sp,
                     color = DadPaySuccess
                 )
                 "FAILED" -> Text(
                     "USSD request failed. Check mobile signal and the SIM selected for GTBank. This does not prove GTBank is down.",
-                    fontSize = 18.sp,
+                    fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.error
                 )
                 "NO_RESPONSE" -> Text(
                     "No response from 737. The request may have timed out or the mobile network may be having trouble. Try again when signal is stable.",
-                    fontSize = 18.sp,
+                    fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.error
                 )
                 else -> Text(
                     "After trying 737, report what happened: menu appeared, an error appeared, or there was no response.",
-                    fontSize = 17.sp
+                    fontSize = 20.sp
                 )
             }
             Text(
                 "Internet status and data balance are different. Use the carrier balance shortcuts below to check your actual allowance.",
-                fontSize = 15.sp
+                fontSize = 20.sp
             )
         }
     }
