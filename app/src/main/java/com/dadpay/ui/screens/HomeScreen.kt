@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import com.dadpay.telecom.UssdEngine
 import com.dadpay.ui.components.BigOutlinedButton
 import com.dadpay.ui.components.DashboardActionCard
+import com.dadpay.ui.components.ServiceStatusCard
 import com.dadpay.ui.theme.DadPayCharcoal
 import com.dadpay.ui.theme.DadPayOrange
 import com.dadpay.ui.theme.DadPayPurple
@@ -31,7 +34,10 @@ fun HomeScreen(
     onDial: (String) -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 18.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Row(
@@ -53,7 +59,9 @@ fun HomeScreen(
             )
         }
 
-        Spacer(Modifier.height(4.dp))
+        ServiceStatusCard(
+            onCheckGtBank = { onDial("*737#") }
+        )
 
         DashboardActionCard(
             title = "SEND MONEY",
