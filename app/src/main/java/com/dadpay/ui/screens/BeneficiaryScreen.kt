@@ -84,7 +84,7 @@ fun BeneficiaryScreen(
                                 "Other Bank"
                             }
                             Text(
-                                text = bankLabel + "  •  " + beneficiary.accountNumber.chunked(3).joinToString(" "),
+                                text = bankLabel + "  •  " + formatAccountNumber(beneficiary.accountNumber),
                                 fontSize = 18.sp,
                                 color = DadPayCharcoal
                             )
@@ -94,4 +94,11 @@ fun BeneficiaryScreen(
             }
         }
     }
+}
+
+private fun formatAccountNumber(accountNumber: String): String {
+    if (accountNumber.length != 10) return accountNumber
+    return accountNumber.substring(0, 4) + " " +
+        accountNumber.substring(4, 7) + " " +
+        accountNumber.substring(7, 10)
 }
